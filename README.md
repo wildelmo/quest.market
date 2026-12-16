@@ -37,3 +37,9 @@ For immersive use, open the HTTPS site from the headset. A plain LAN HTTP addres
 The full-quality Cycles artwork on the start screen illustrates the Blender master. The walk uses a separate real-time WebGL 2 renderer. The runtime includes reduced geometry, ray-baked light and occlusion, compressed mesh cells, distance-dependent detail, textured skinned characters, a sign atlas, and the original market layout in meters. It uses native WebXR local-floor tracking and stereo views. Quest performance depends on the device and scene, and needs a hardware test. Characters repeat and some distant surfaces, joints or small details may show animation and approximation artifacts.
 
 [Asset credits](docs/credits.html) · [Three.js license](docs/vendor/THREE-LICENSE.txt) · [DM Sans license](docs/vendor/dm-sans-LICENSE.txt) · [Fraunces license](docs/vendor/fraunces-LICENSE.txt)
+
+## Blender project
+
+[Build the Blender scene and WebXR assets](BUILD.md) · [Study the reference photographs and credits](REFERENCES.md)
+
+The full scene includes 15 principal stalls, 104 animated people and two 40-second camera walks. The Blender generator and source assets live in `src/` and `assets/`. GitHub Pages publishes only `docs/`. After changing the model, regenerate the runtime assets before pushing to main.

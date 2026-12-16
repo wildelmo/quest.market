@@ -1,0 +1,7 @@
+# Keep external asset data byte-for-byte and out of text diffs.
+assets/** binary
+*.blend binary
+*.png binary
+*.gzbin binary
+*.webp binary
+*.woff2 binary
