@@ -2,8 +2,8 @@ const fs = require("fs"),
   sharp = require("sharp");
 const cache = process.env.XR_CACHE || "/tmp/pike-bake",
   to = process.env.XR_ASSETS || "docs/assets";
-const meta = JSON.parse(fs.readFileSync(cache + "/meta.json"));
 async function atlas() {
+  const meta = JSON.parse(fs.readFileSync(cache + "/meta.json"));
   const pictures = [];
   for (let j = 0; j < meta.images.length; j++) {
     const input = await sharp(cache + "/skin" + j + ".png")
@@ -39,7 +39,7 @@ async function atlas() {
 }
 async function covers() {
   for (const id of ["02", "01", "03", "06", "07"])
-    await sharp("views/" + id + ".png")
+    await sharp("views/empty/" + id + ".png")
       .webp({ quality: 90 })
       .toFile(to + "/cover" + id + ".webp");
 }

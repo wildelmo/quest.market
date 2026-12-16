@@ -1,6 +1,8 @@
 import * as T from "./vendor/three.module.min.js";
-import { loadMarket } from "./world.js?v=2";
+import { loadMarket } from "./world.js?v=3";
 import { places, spawn, ground, move, arc } from "./navigation.js";
+const query = new URLSearchParams(location.search);
+const withPeople = query.get("crowd") === "1";
 const $ = (id) => document.getElementById(id),
   canvas = $("view"),
   menu = $("launch"),
@@ -59,7 +61,7 @@ let aiming = null,
 function choose(id) {
   selected = (id + places.length) % places.length;
   const p = places[selected];
-  $("cover").src = "./assets/cover" + p.cover + ".webp";
+  $("cover").src = "./assets/cover" + p.cover + ".webp?v=3";
   buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === selected));
   if (market) {
     state = spawn(market.grid, selected);
@@ -75,7 +77,7 @@ places.forEach((p, id) => {
   const el = document.createElement("button");
   el.className = "stop";
   el.innerHTML =
-    '<img alt="" src="./assets/cover' + p.cover + '.webp">' + p.title;
+    '<img alt="" src="./assets/cover' + p.cover + '.webp?v=3">' + p.title;
   el.onclick = () => choose(id);
   buttons.push(el);
   $("stops").appendChild(el);
@@ -331,12 +333,13 @@ function loop(time, frame) {
     }
   }
   // Statistics are also useful when testing a real headset without a connected console.
-  if (location.search.includes("debug")) {
+  if (query.has("debug")) {
     canvas.dataset.stats = JSON.stringify({
       x: state.x,
       y: state.y,
       z: state.z,
       heading: yaw,
+      actors: market.actorCount,
       draws: renderer.info.render.calls,
       triangles: renderer.info.render.triangles,
       vr,
@@ -377,9 +380,13 @@ async function init() {
   renderer.xr.setFoveation(0.72);
   resize();
   addControllers();
-  market = await loadMarket(scene, (n) => {
-    if (busy) status.textContent = "Loading the market… " + n + " / 8";
-  });
+  market = await loadMarket(
+    scene,
+    (n, total) => {
+      if (busy) status.textContent = "Loading the market… " + n + " / " + total;
+    },
+    withPeople,
+  );
   choose(selected);
   market.update(state.x, state.y, false, 0);
   updatePlayer(0);

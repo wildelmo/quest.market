@@ -12,9 +12,10 @@ The first command below replaces the generated scene. Save manual changes elsewh
 unset XR_CACHE
 blender -b --factory-startup --python-exit-code 1 -P src/market.py
 blender -b "Pike Place.blend" --python-exit-code 1 -P src/check.py
-mkdir -p views
-WIDTH=1440 SAMPLES=11 blender -b "Pike Place.blend" --python-exit-code 1 -P src/render.py
+NO_PEOPLE=1 VIEWS="02 01 03 06 07" WIDTH=1440 SAMPLES=12 blender -b "Pike Place.blend" --python-exit-code 1 -P src/render.py
 ```
+
+The render command hides the characters and their attached props for the five launch images in `views/empty/`. It leaves the packed Blender scene unchanged. Omit `NO_PEOPLE` and `VIEWS` for the full populated gallery in `views/`.
 
 Open the scene and use **F3 → Walk Navigation** to explore, or **Numpad 0** and **Space** to play the main tour. Camera 08 follows Lower Pike into Post Alley. Use the Rendered viewport or F12 for Cycles lighting. Free walk in Blender allows movement through objects.
 
@@ -42,6 +43,8 @@ node tools/images.cjs
 magick assets/tex/ouchy_pier_2k.hdr -resize 1536x768 -evaluate multiply 0.78 -colorspace sRGB -quality 89 docs/assets/harbour.webp
 ```
 
+To refresh just the launch images after rendering, run `node tools/images.cjs --covers`. Character meshes, movements and clothing are optional downloads. The default site skips `crowd.gzbin`, `poses.gzbin` and `wardrobe.webp`. Use `?crowd=1` to load all 104 people.
+
 The exporter writes intermediate geometry, joint tracks and image data to `/tmp/pike-bake`. To choose another directory set `XR_CACHE` for all the commands in this section. Unset it before rebuilding the Blender master.
 
 ## Verification
@@ -56,6 +59,19 @@ Leave the server running. In a second terminal use a local Chromium installation
 ```sh
 node tools/smoke.cjs
 node tools/quest.cjs
+URL='http://127.0.0.1:3000/?crowd=1' node tools/quest.cjs
 ```
 
-Set `URL` to the deployed HTTPS site including its trailing slash to repeat these tests there. The browser test checks the five starting points, movement, menu and fallback for browsers without XR. The Quest test injects Meta's IWER Quest 3 simulation into its own browser context. It checks immersive entry, stick movement, turning, location change, teleport and exit. A physical headset is required to evaluate frame timing, scale, comfort and controller tracking.
+Set `URL` to the deployed HTTPS site including its trailing slash to repeat these tests there. The browser test checks the five starting points, movement, menu and fallback for browsers without XR. The Quest test injects Meta's IWER Quest 3 simulation into its own browser context. It checks immersive entry, stick movement, turning, all five locations, teleport, exit, the actor count and which files the browser requests. A physical headset is required to evaluate frame timing, scale, comfort and controller tracking.
+
+### Rendering comparison
+
+These are stereo renderer counts from one run of the Quest 3 emulator at each starting point. Character positions change over time. The default walk uses some of the savings to draw stall details earlier. Actual frame rates require testing on the headset.
+
+| Starting view | Draw calls with people | Draw calls by default | Triangles with people | Triangles by default |
+| --- | ---: | ---: | ---: | ---: |
+| Main Arcade | 118 | 86 | 542,604 | 467,724 |
+| Pike Street | 156 | 136 | 395,712 | 337,860 |
+| Fish Market | 92 | 74 | 328,112 | 308,520 |
+| Lower Pike | 130 | 118 | 349,062 | 319,384 |
+| Post Alley | 90 | 80 | 280,544 | 264,758 |

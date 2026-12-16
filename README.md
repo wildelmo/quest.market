@@ -8,6 +8,8 @@ This independent Blender study connects a section of Seattle's Main Arcade to Pi
 
 ## Walk through the market
 
+The default walk leaves the stalls stocked and the aisles empty. It skips the people, their animation tracks, and the clothing textures. To bring back vendors and shoppers, [open the populated market](https://wildelmo.github.io/quest.market/?crowd=1).
+
 Pick a starting point on the launch screen. In **Meta Quest Browser**, open the linked page directly over HTTPS, choose **Enter VR** and allow immersive access. Stay within your physical play boundary. If you only see setup instructions, check the browser's immersive permissions, that you opened the site directly outside an embedded viewer, and that the headset's controllers are active.
 
 | Input | Action |
@@ -20,7 +22,7 @@ Pick a starting point on the launch screen. In **Meta Quest Browser**, open the 
 | Screen | Start walking, drag to look and use WASD to move. Left and right arrows turn. Press 1–5 to switch places, Esc to return. |
 | Touch screen | Drag to look, use the lower-left circle to move |
 
-You can descend beside the raised walkway to reach the theater, turn left under the covered bridge by the espresso counter, then continue to the Gum Wall. Two overlapping navigation surfaces support both levels at the bridge. Movement uses the fixed scenery for collision. The crowd is animated scenery and can pass through you.
+You can descend beside the raised walkway to reach the theater, turn left under the covered bridge by the espresso counter, then continue to the Gum Wall. Two overlapping navigation surfaces support both levels at the bridge. Movement uses the fixed scenery for collision. If enabled, people can walk through you.
 
 ## Run locally
 
@@ -34,7 +36,7 @@ For immersive use, open the HTTPS site from the headset. A plain LAN HTTP addres
 
 ## Rendering
 
-The full-quality Cycles artwork on the start screen illustrates the Blender master. The walk uses a separate real-time WebGL 2 renderer. The runtime includes reduced geometry, ray-baked light and occlusion, compressed mesh cells, distance-dependent detail, textured skinned characters, a sign atlas, and the original market layout in meters. It uses native WebXR local-floor tracking and stereo views. Quest performance depends on the device and scene, and needs a hardware test. Characters repeat and some distant surfaces, joints or small details may show animation and approximation artifacts.
+The starting points use Cycles renders of the market with the people hidden. The walk uses a separate real-time WebGL 2 renderer. The runtime includes reduced geometry, ray-baked light and occlusion, compressed mesh cells, distance-dependent detail, optional animated characters, a sign atlas, and the original market layout in meters. It uses native WebXR local-floor tracking and stereo views. With people off, nearby stall edges gain detail sooner. A 25 cm overlap between detail levels reduces switching when you move your head near a boundary. Distant objects still use simpler geometry. Frame rate depends on the headset and viewpoint.
 
 [Asset credits](docs/credits.html) · [Three.js license](docs/vendor/THREE-LICENSE.txt) · [DM Sans license](docs/vendor/dm-sans-LICENSE.txt) · [Fraunces license](docs/vendor/fraunces-LICENSE.txt)
 

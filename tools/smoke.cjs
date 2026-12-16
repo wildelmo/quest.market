@@ -29,7 +29,9 @@ const { chromium } = require("playwright"),
     page.on("response", (r) => {
       if (r.status() >= 400) console.log(r.url(), r.status());
     });
-    await page.goto((process.env.URL || "http://127.0.0.1:3000/") + "?debug=1");
+    const url = new URL(process.env.URL || "http://127.0.0.1:3000/");
+    url.searchParams.set("debug", "1");
+    await page.goto(url.href);
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: "/tmp/cover.png" });
     await page.click("#vr");
@@ -62,7 +64,12 @@ const { chromium } = require("playwright"),
           last,
         );
       }
-      console.log(i, await stats());
+      const current = await stats();
+      assert.equal(
+        current.actors,
+        url.searchParams.get("crowd") === "1" ? 104 : 0,
+      );
+      console.log(i, current);
       await page.screenshot({
         path: "/tmp/scene" + i + ".png",
         timeout: 45000,

@@ -34,7 +34,15 @@ const { chromium } = require("playwright"),
         fs.readFileSync(src, "utf8") +
         "\nwindow.device=new IWER.XRDevice(IWER.metaQuest3);device.installRuntime({forceInstall:true});",
     });
-    await page.goto((process.env.URL || "http://127.0.0.1:3000/") + "?debug=1");
+    const url = new URL(process.env.URL || "http://127.0.0.1:3000/");
+    url.searchParams.set("debug", "1");
+    const actorFiles = new Set();
+    page.on("request", (request) => {
+      const file = new URL(request.url()).pathname.split("/").pop();
+      if (["crowd.gzbin", "poses.gzbin", "wardrobe.webp"].includes(file))
+        actorFiles.add(file);
+    });
+    await page.goto(url.href);
     const stats = () =>
       page.evaluate(() =>
         JSON.parse(document.querySelector("#view").dataset.stats),
@@ -48,6 +56,10 @@ const { chromium } = require("playwright"),
       { timeout: 60000 },
     );
     console.log("Immersive mode", await stats());
+    assert.equal(
+      (await stats()).actors,
+      url.searchParams.get("crowd") === "1" ? 104 : 0,
+    );
     await page.evaluate(() =>
       device.controllers.left.updateAxes("thumbstick", 0, -0.9),
     );
@@ -92,6 +104,34 @@ const { chromium } = require("playwright"),
       oldX,
     );
     console.log("Teleport", await stats());
+    const { places } = await import("../docs/navigation.js");
+    // Release A for at least one XR frame between locations.
+    for (const place of places.slice(2)) {
+      await page.evaluate(() =>
+        device.controllers.right.updateButtonValue("a-button", 1),
+      );
+      await page.waitForFunction(([x, y]) => {
+        const stat = JSON.parse(document.querySelector("#view").dataset.stats);
+        return Math.hypot(stat.x - x, stat.y - y) < 0.01;
+      }, place.xy);
+      await page.evaluate(() =>
+        device.controllers.right.updateButtonValue("a-button", 0),
+      );
+      const here = await stats();
+      console.log(place.title, here);
+      await page.waitForFunction(
+        (t) =>
+          JSON.parse(document.querySelector("#view").dataset.stats).clock > t,
+        here.clock,
+      );
+    }
+    console.log("Actor assets", [...actorFiles]);
+    assert.deepEqual(
+      [...actorFiles].sort(),
+      url.searchParams.get("crowd") === "1"
+        ? ["crowd.gzbin", "poses.gzbin", "wardrobe.webp"]
+        : [],
+    );
     await page.evaluate(() =>
       device.controllers.right.updateButtonValue("b-button", 1),
     );

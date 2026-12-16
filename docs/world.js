@@ -2,7 +2,9 @@ import * as T from "./vendor/three.module.min.js";
 const vec = (v) => ({ value: v }),
   a = (x, n, norm = false) => new T.BufferAttribute(x, n, norm);
 async function binary(name) {
-  const r = await fetch("./assets/" + name + ".gzbin?v=2");
+  const r = await fetch(
+    "./assets/" + name + ".gzbin?v=" + (name === "info" ? 3 : 2),
+  );
   if (!r.ok) throw Error(name + " failed to download (" + r.status + ")");
   return new Response(
     r.body.pipeThrough(new DecompressionStream("gzip")),
@@ -171,7 +173,7 @@ function cityShader(mats, tiles, shadows, harbour) {
  }`,
   });
 }
-function city(root, info, raw, tiles, shadows, env) {
+function city(root, info, raw, tiles, shadows, env, withPeople) {
   const cells = [],
     mat = cityShader(info.materials, tiles, shadows, env),
     buf = new DataView(raw);
@@ -212,21 +214,20 @@ function city(root, info, raw, tiles, shadows, env) {
         geo.boundingSphere.center.y,
       ],
       r: geo.boundingSphere.radius,
+      // The bake quantizes each section to [0, 65533] along each axis.
+      minX: low[0],
+      maxX: low[0] + scale[0] * 65533,
+      minY: low[1],
+      maxY: low[1] + scale[1] * 65533,
+      level: 0,
     });
   }
   if (ptr !== raw.byteLength) throw Error("Geometry file is incomplete");
   return (x, y, vr) => {
-    for (const { ob, ranges, center, r } of cells) {
+    for (const cell of cells) {
+      const { ob, ranges, center, r } = cell;
       const d = Math.hypot(x - center[0], y - center[1]);
       ob.visible = d - r < (vr ? 35 : 52);
-      let level =
-        d < (vr ? 5.2 : 7)
-          ? 3
-          : d < (vr ? 8 : 12)
-            ? 2
-            : d < (vr ? 14 : 21)
-              ? 1
-              : 0;
       if (vr) {
         if (Math.abs(x) < 4.8 && y > 5 && Math.abs(center[0]) > 8 && r < 10)
           ob.visible = false;
@@ -234,6 +235,28 @@ function city(root, info, raw, tiles, shadows, env) {
         if (y > 10 && center[1] < -10 && r < 12) ob.visible = false;
         if (center[0] < -10 && center[1] < -22 && y > -10) ob.visible = false;
       }
+      if (!ob.visible) {
+        cell.level = 0;
+        continue;
+      }
+      // A shopper can be near the edge of a stall several meters before they
+      // reach its center. Give nearby edges earlier detail, with a fixed cap
+      // so long walls do not pull a whole block into full resolution.
+      const edge = Math.hypot(
+        Math.max(0, cell.minX - x, x - cell.maxX),
+        Math.max(0, cell.minY - y, y - cell.maxY),
+      );
+      const reach = withPeople ? 0 : Math.min(1, Math.max(0, d - edge) / 2.5);
+      // Keep a small overlap when backing away to avoid flicker from head sway.
+      const level =
+        d < (vr ? 5.2 : 7) + reach * 0.8 + (cell.level === 3 ? 0.25 : 0)
+          ? 3
+          : d < (vr ? 8 : 12) + reach * 2 + (cell.level >= 2 ? 0.25 : 0)
+            ? 2
+            : d < (vr ? 14 : 21) + reach * 3.5 + (cell.level >= 1 ? 0.25 : 0)
+              ? 1
+              : 0;
+      cell.level = level;
       ob.geometry.setDrawRange(0, ranges[level]);
     }
   };
@@ -498,29 +521,38 @@ function crowd(root, info, data, atlas) {
   };
 }
 const dropPosition = new T.Vector3();
-export async function loadMarket(scene, report) {
+export async function loadMarket(scene, report, withPeople = false) {
   const root = new T.Group();
   root.rotation.x = -Math.PI / 2;
   scene.add(root);
   let complete = 0;
-  const [meta, geom, characters, atlas, textures, grid, shadowBytes, panorama] =
-    await Promise.all(
-      [
-        binary("info"),
-        binary("city"),
-        binary("crowd"),
-        image("wardrobe"),
-        surfaces(),
-        binary("walk"),
-        binary("shadows"),
-        image("harbour"),
-      ].map((p) =>
-        p.then((r) => {
-          report(++complete);
-          return r;
-        }),
-      ),
-    );
+  const assets = [
+    binary("info"),
+    binary("city"),
+    surfaces(),
+    binary("walk"),
+    binary("shadows"),
+    image("harbour"),
+  ];
+  if (withPeople)
+    assets.push(binary("poses"), binary("crowd"), image("wardrobe"));
+  const [
+    meta,
+    geom,
+    textures,
+    grid,
+    shadowBytes,
+    panorama,
+    poses,
+    characters,
+    atlas,
+  ] = await Promise.all(
+    assets.map(async (promise) => {
+      const asset = await promise;
+      report(++complete, assets.length);
+      return asset;
+    }),
+  );
   const info = JSON.parse(new TextDecoder().decode(meta));
   const shadows = new T.DataTexture(
     new Uint8Array(shadowBytes),
@@ -533,9 +565,12 @@ export async function loadMarket(scene, report) {
   const harbour = new T.Texture(panorama);
   harbour.wrapS = T.RepeatWrapping;
   harbour.needsUpdate = true;
-  const cull = city(root, info, geom, textures, shadows, harbour);
+  const cull = city(root, info, geom, textures, shadows, harbour, withPeople);
   lettering(root, info);
-  const animate = crowd(root, info, characters, atlas);
+  const actors = withPeople
+    ? JSON.parse(new TextDecoder().decode(poses))
+    : null;
+  const animate = actors ? crowd(root, actors, characters, atlas) : null;
   lamps(root, info);
   const sky = new T.Mesh(
     new T.SphereGeometry(140, 24, 16),
@@ -557,9 +592,10 @@ export async function loadMarket(scene, report) {
   scene.add(sky);
   return {
     grid: new Int16Array(grid),
+    actorCount: actors?.people.length ?? 0,
     update(x, y, vr, time) {
       cull(x, y, vr);
-      animate(x, y, vr, time);
+      animate?.(x, y, vr, time);
       sky.position.set(x, 0, -y);
     },
   };

@@ -216,5 +216,9 @@ for r, faces in enumerate(groups):
 put("city", content)
 meta["cells"] = table
 meta["materials"] = [m[:1] + [round(v, 5) for v in m[1:]] for m in meta["materials"]]
+# Keep movement tracks and rig data off the default download path.
+poses = {key: meta.pop(key) for key in ("people", "bodies", "variants")}
+del meta["images"], meta["characters"]
+put("poses", json.dumps(poses, separators=(",", ":")).encode())
 put("info", json.dumps(meta, separators=(",", ":")).encode())
 print("Total per LOD", np.array([v[3] for v in table]).sum(0) // 3, flush=True)
