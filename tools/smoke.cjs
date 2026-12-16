@@ -54,7 +54,9 @@ const { chromium } = require("playwright"),
       page.evaluate(() =>
         JSON.parse(document.querySelector("#view").dataset.stats),
       );
-    for (const i of [0, 1, 2, 3, 4]) {
+    const { places } = await import("../docs/navigation.js");
+    assert.equal(await page.locator(".stop").count(), places.length);
+    for (const i of places.keys()) {
       if (i) {
         const last = (await stats()).x;
         await page.keyboard.press("Digit" + (i + 1));

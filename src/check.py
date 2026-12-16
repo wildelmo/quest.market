@@ -25,7 +25,10 @@ def path(o):
     return np.array([[a.evaluate(t) for a in loc] for t in frames])
 
 
-tours = [s.camera, next(o for o in s.objects if o.name.startswith("08   Through"))]
+tours = [s.camera] + [
+    next(o for o in s.objects if o.type == "CAMERA" and o.name.startswith(prefix))
+    for prefix in ("08 ", "16 ")
+]
 walks = [path(o) for o in tours]
 characters = np.stack([path(a.parent) if a.parent else np.tile(a.location, (960, 1)) for a in actors])
 gap = np.linalg.norm(characters[:, :, None, :2] - characters.transpose(1, 0, 2)[None, :, :, :2], axis=3)

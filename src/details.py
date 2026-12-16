@@ -217,19 +217,9 @@ with frame((-5.36, 0.93, 0), pi / 2):
         1.207,
     )
     light((0, -1, 2.88), 31, 1.327, "ff8d6e", (0, 0, 2))
-with frame((0, -10.04, 0), pi):
-    for x in [-3, 0, 3]:
-        window(x, 1.49, 2.68, 2.33, "sage")
-    board((0, -0.2, 3.23), 8.8, 0.81, "fir", "cream")
-    label("PIKE   PLACE   MARKET", (0, -0.25, 3.23), 6.93, 0.42, "cream", "roman")
-    for x in [-2.76, -0.93, 0.93, 2.76]:
-        light((x, -0.34, 3.41), 32, 0.29, "ffc377", (x, -0.44, 1.01))
-        crate(x, -0.553, 0.026, 1.65, 0.679, 0.76)
-        for i in range(5):
-            place("Bouquet " + str(RI(0, 5)), (x - 0.58 + i * 0.31, -0.55, 0.82), U(0, pi), 0.88)
 with frame((-4.56, -7.26, 0), pi / 2):
     board((0, 0, 2.51), 3.66, 0.696, "fir", "brass")
-    label("MARKET SPICE", (0, -0.047, 2.52), 3.34, 0.37, "marigold", "roman")
+    label("LOOSE LEAF TEAS", (0, -0.047, 2.52), 3.34, 0.37, "marigold", "roman")
     box((0, -0.05, 0.544), (3.48, 1.1, 1.087), "pine")
     for q in range(3):
         for j in range(15):
@@ -277,7 +267,6 @@ for i in range(22):
 # Street flower buckets, handwritten sandwich boards, painted storefront doors
 section("06d | First Avenue • street furnishings")
 for x, y, yaw in [
-    (3.88, -8.91, pi / 2),
     (5.64, 11.6, pi / 2),
     (5.64, 19.3, pi / 2),
     (5.64, 34, pi / 2),

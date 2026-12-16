@@ -24,7 +24,7 @@ for level in [0, 1]:
         use = (v < -1.4) & (v > -41) & (u > -7) & (u < 33)
         z = -4.394 + np.clip(u, 0, 32) * 4.36 / 32 + np.minimum(v + 30.6, 0) * 0.04
     else:
-        use = (x > -6) & (x < 43) & (y < 43) & (y > -19)
+        use = (x > -6) & (x < 43) & (y < 43) & (y > -39)
         z = np.zeros_like(x)
     pos = np.c_[x[use], y[use], z[use] + 0.069].astype("f")
     ao = np.zeros(len(pos), "f")

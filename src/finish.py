@@ -25,6 +25,57 @@ tunnel = camera(
     "10   Post Alley • south", street_pos(-3.73, -14.24, -2.702), street_pos(-0.641, -26, -3.267), 22
 )
 patio = camera("09   Public seating", street_pos(17.76, 5.15, 1.686), street_pos(0, 3.01, 5.28), 24)
+uphill = camera(
+    "11   Beneath the bridge • uphill",
+    street_pos(-2.95, -8.46, -2.79),
+    street_pos(-0.77, -3.75, -2.531),
+    13,
+)
+clock_left = camera(
+    "12   Under the clock • south", street_pos(-2.65, 0.72, 1.61), street_pos(-0.14, -6.277, 1.735), 17
+)
+corner = camera(
+    "13   Theater bridge • Economy Market",
+    street_pos(-0.26, -7.346, 1.62),
+    street_pos(1.55, -13.743, 1.674),
+    16,
+)
+economy = camera(
+    "14   Economy Market • looking back",
+    street_pos(24.513, -13.16, 1.622),
+    street_pos(12.735, -13.524, 1.926),
+    19,
+)
+first = camera(
+    "15   First Avenue • newsstand",
+    street_pos(36.231, -8.516, 1.65),
+    street_pos(30.116, -9.997, 2.073),
+    14,
+)
+# Turning left beside the fish market and then left again toward the newsstand.
+east = camera("16   Under the clock to First Avenue  |  40 seconds", (0, 0, 0), (0, 1, 0), 18)
+for t, u, v, yaw, pitch in [
+    (1, -4.07, 0.71, 116, 1),
+    (54, -3.133, -1.327, 149, -1),
+    (107, -1.019, -2.922, 146, 0),
+    (172, -0.115, -6.421, 182, 1),
+    (226, -0.115, -9.53, 192, 1),
+    (270, 0.531, -12.072, 221, 0),
+    (317, 2.753, -13.119, 259, 1),
+    (390, 6.773, -13.163, 271, 4),
+    (482, 11.65, -13.157, 247, -1),
+    (556, 15.86, -13.188, 266, 1),
+    (637, 20.184, -13.177, 283, 1),
+    (721, 24.598, -13.14, 274, 0),
+    (844, 31.271, -13.026, 270, 0),
+    (900, 34.087, -12.969, 296, 1),
+    (960, 35.106, -10.125, 367, 4),
+]:
+    east.location = street_pos(u, v, 1.642)
+    east.rotation_euler = (rad(90 + pitch), 0, ANGLE + rad(yaw))
+    for keyfield in ["location", "rotation_euler"]:
+        east.keyframe_insert(data_path=keyfield, frame=t)
+
 # At the foot of Lower Pike the alley continues south at right angles.
 alley = camera(
     "08   Through the bend  |  40 seconds", street_pos(27, -5.84, 0.61), street_pos(0, -5, 0), 22
@@ -170,7 +221,8 @@ Shift Left Arrow returns to frame 1. Space starts and stops the 40 second tour.
 The people animate whenever the timeline is running. Numpad 0 exits camera view.
 In Scene Properties, switch Camera from 00 to 08 for the second walk.
 Rewind to see Lower Pike descend past Il Bistro and curl into Post Alley.
-The marker names describe the 00 walk. Cameras 01–07, 09 and 10 are still views.
+The marker names describe the 00 walk. Cameras 01–07, 09, 10 and 11 are still views.
+Camera 11 looks back up the ramp from the turn at Ghost Alley Espresso.
 Use Z > Rendered to sample the lighting or F12 to render the guided view in Cycles.
 For smooth navigation use the default texture preview in Solid shading.
 If playback is slow you can disable the walking crowd with collection 09.

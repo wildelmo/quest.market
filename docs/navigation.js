@@ -4,6 +4,7 @@ export const street = (a, b) => [6.45 + c * a + s * b, -4.45 + c * b - s * a];
 export const places = [
   {
     title: "Main Arcade",
+    slug: "arcade",
     cover: "02",
     xy: [0, 7.26],
     yaw: 0.025,
@@ -12,6 +13,7 @@ export const places = [
   },
   {
     title: "Pike Street",
+    slug: "pike",
     cover: "01",
     xy: street(21.63, 10.8),
     yaw: 1.557,
@@ -20,6 +22,7 @@ export const places = [
   },
   {
     title: "Fish Market",
+    slug: "fish",
     cover: "03",
     xy: [2.71, -2.66],
     yaw: 1.506,
@@ -28,6 +31,7 @@ export const places = [
   },
   {
     title: "Lower Pike",
+    slug: "lower",
     cover: "06",
     xy: street(14.66, -5.32),
     yaw: 1.35,
@@ -36,11 +40,39 @@ export const places = [
   },
   {
     title: "Post Alley",
+    slug: "alley",
     cover: "07",
     xy: street(1.09, -6.88),
     yaw: 1.79,
     pitch: 0,
     height: -4.3,
+  },
+  {
+    title: "Economy Market",
+    slug: "economy",
+    cover: "14",
+    xy: street(24.513, -13.16),
+    yaw: 1.3224,
+    pitch: 0.026,
+    height: 0,
+  },
+  {
+    title: "Under the clock",
+    slug: "clock",
+    cover: "12",
+    xy: street(-2.65, 0.72),
+    yaw: 3.207,
+    pitch: 0.017,
+    height: 0,
+  },
+  {
+    title: "First Avenue",
+    slug: "first",
+    cover: "15",
+    xy: street(36.231, -8.516),
+    yaw: 1.529,
+    pitch: 0.067,
+    height: 0,
   },
 ];
 export function ground(grid, x, y, previous) {

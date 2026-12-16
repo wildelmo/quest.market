@@ -4,5 +4,5 @@ line-length = 104
 
 [tool.ruff.lint.per-file-ignores]
 # These scene sections execute in the builder's namespace.
-"src/{building,signs,stalls,details,crowd,street,daylight,finish,xr_export}.py" = ["F821"]
+"src/{building,signs,stalls,details,crowd,street,underpass,economy,daylight,finish,xr_export}.py" = ["F821"]
 "src/market.py" = ["F401"]

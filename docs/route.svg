@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 960 1152" role="img" aria-label="Viewed from First Avenue, the level route starts beneath the clock, goes left across the theater, and turns down the Economy Market aisle.">
+<defs>
+<pattern id="pavers" width="22" height="14" patternUnits="userSpaceOnUse">
+<rect width="22" height="14" fill="#e3c3ad"/>
+<path d="M0 0H22M0 7H22M0 0V7M11 7V14" fill="none" stroke="#fff" stroke-opacity=".54" stroke-width=".9"/>
+</pattern>
+<pattern id="metal" width="8" height="8" patternUnits="userSpaceOnUse">
+<rect width="8" height="8" fill="#90a69c"/>
+<path d="M0 0L8 8" stroke="#7d9286" stroke-width="1.3"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="100%" height="100%" rx="0" fill="#f8f6ef" stroke="none" stroke-width="1"/>
+<text transform="translate(38,44) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="700" font-size="16" fill="#bd4325" letter-spacing="2" text-anchor="start">SEATTLE    /    PIKE PLACE MARKET</text>
+<text transform="translate(38,98) rotate(0)" font-family="Georgia, DejaVu Serif" font-weight="600" font-size="39" fill="#193d37" letter-spacing="0" text-anchor="start">From the clock to First Avenue</text>
+<text transform="translate(922,44) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="700" font-size="15" fill="#52645c" letter-spacing="2" text-anchor="end">MAIN LEVEL</text>
+<rect x="37" y="133" width="886" height="920" rx="18" fill="url(#pavers)" stroke="none" stroke-width="1"/>
+<rect x="37" y="133" width="886" height="920" rx="18" fill="none" stroke="#ced3c8" stroke-width="1"/>
+<rect x="37" y="979" width="886" height="59" rx="0" fill="#dedcd4" stroke="none" stroke-width="1"/>
+<text transform="translate(481,1016) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="700" font-size="22" fill="#193d37" letter-spacing="4" text-anchor="middle">FIRST AVENUE</text>
+<rect x="37" y="917" width="346" height="62" rx="0" fill="#eae7dc" stroke="none" stroke-width="1"/>
+<rect x="38" y="133" width="316" height="785" rx="8" fill="#d9dacd" stroke="none" stroke-width="1"/>
+<rect x="41" y="136" width="881" height="146" rx="14" fill="#fffdfa" stroke="none" stroke-width="1"/>
+<path d="M38 133H590L615 231L496 264L354 241L275 277H38Z" stroke="none" stroke-width="0" fill="#d3d7cb" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="42" y="142" width="228" height="113" rx="5" fill="#8ca296" stroke="none" stroke-width="1"/>
+<text transform="translate(156,189) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="700" font-size="18" fill="#fff" letter-spacing="0" text-anchor="middle">LA SALLE</text>
+<text transform="translate(156,215) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="700" font-size="18" fill="#fff" letter-spacing="0" text-anchor="middle">HOTEL</text>
+<path d="M303 129L341 251L394 241L362 131Z" stroke="none" stroke-width="0" fill="#fffdfa" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M384 151L495 139L524 184L404 213Z" stroke="none" stroke-width="0" fill="#193d37" stroke-linecap="round" stroke-linejoin="round" />
+<text transform="translate(454,180) rotate(-12)" font-family="DM Sans, DejaVu Sans" font-weight="600" font-size="19" fill="#fff" letter-spacing="0" text-anchor="middle">Fish</text>
+<path d="M326 253L542 193L560 238L355 297Z" stroke="none" stroke-width="1" fill="#fffdfa" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M325 236L407 216L417 242L335 263Z" stroke="none" stroke-width="1" fill="#cc9b59" stroke-linecap="round" stroke-linejoin="round" />
+<text transform="translate(372,243) rotate(-14)" font-family="DM Sans, DejaVu Sans" font-weight="600" font-size="15" fill="#193d37" letter-spacing="0" text-anchor="middle">Meats</text>
+<rect x="617" y="146" width="296" height="44" rx="5" fill="#264f45" stroke="none" stroke-width="1"/>
+<rect x="617" y="243" width="296" height="34" rx="5" fill="#264f45" stroke="none" stroke-width="1"/>
+<text transform="translate(762,223) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="600" font-size="21" fill="#193d37" letter-spacing="0" text-anchor="middle">Main Arcade  →</text>
+<rect x="377" y="288" width="132" height="631" rx="5" fill="#cfe3e0" stroke="none" stroke-width="1"/>
+<rect x="512" y="317" width="64" height="627" rx="31" fill="#fffdfa" stroke="#97afa2" stroke-width="2"/>
+<circle cx="546" cy="359" r="5" fill="#193d37" stroke="none" stroke-width="1"/>
+<circle cx="546" cy="444" r="5" fill="#193d37" stroke="none" stroke-width="1"/>
+<circle cx="546" cy="529" r="5" fill="#193d37" stroke="none" stroke-width="1"/>
+<circle cx="546" cy="614" r="5" fill="#193d37" stroke="none" stroke-width="1"/>
+<circle cx="546" cy="699" r="5" fill="#193d37" stroke="none" stroke-width="1"/>
+<circle cx="546" cy="784" r="5" fill="#193d37" stroke="none" stroke-width="1"/>
+<circle cx="546" cy="869" r="5" fill="#193d37" stroke="none" stroke-width="1"/>
+<rect x="514" y="819" width="32" height="81" rx="3" fill="url(#metal)" stroke="none" stroke-width="1"/>
+<path d="M442 882V278H97" stroke="#307686" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11 12"/>
+<path d="M432 700L442 686L452 700" stroke="#307686" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M432 506L442 492L452 506" stroke="#307686" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text transform="translate(477,626) rotate(-90)" font-family="DM Sans, DejaVu Sans" font-weight="600" font-size="22" fill="#307686" letter-spacing="0" text-anchor="middle">Lower Pike</text>
+<text transform="translate(414,625) rotate(-90)" font-family="DM Sans, DejaVu Sans" font-weight="500" font-size="17" fill="#307686" letter-spacing="0" text-anchor="middle">Downhill to Post Alley</text>
+<rect x="47" y="268" width="226" height="80" rx="4" fill="#193d37" stroke="none" stroke-width="1"/>
+<text transform="translate(158,315) rotate(0)" font-family="Georgia, DejaVu Serif" font-weight="600" font-size="23" fill="#fff" letter-spacing="0" text-anchor="middle">MarketSpice</text>
+<rect x="268" y="300" width="240" height="75" rx="0" fill="#fffdfa" stroke="none" stroke-width="1"/>
+<path d="M370 374H459" stroke="#193d37" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="464" y="378" width="39" height="105" rx="2" fill="#edefe8" stroke="none" stroke-width="1"/>
+<path d="M465 380h37" stroke="#52645c" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M465 388h37" stroke="#52645c" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M465 396h37" stroke="#52645c" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M465 404h37" stroke="#52645c" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M465 412h37" stroke="#52645c" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M465 420h37" stroke="#52645c" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M465 428h37" stroke="#52645c" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M465 436h37" stroke="#52645c" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M465 444h37" stroke="#52645c" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M465 452h37" stroke="#52645c" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M465 460h37" stroke="#52645c" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M465 468h37" stroke="#52645c" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M465 476h37" stroke="#52645c" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text transform="translate(358,323) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="700" font-size="16" fill="#193d37" letter-spacing="0" text-anchor="middle">Bridge</text>
+<path d="M370 377V904" stroke="#193d37" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="264" y="371" width="103" height="548" rx="0" fill="#fffdfa" stroke="none" stroke-width="1"/>
+<rect x="337" y="381" width="29" height="86" rx="3" fill="#264f45" stroke="none" stroke-width="1"/>
+<rect x="340" y="384" width="7" height="79" rx="2" fill="#709b87" stroke="none" stroke-width="1"/>
+<rect x="368" y="383" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="397" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="411" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="425" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="439" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="453" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="337" y="470" width="29" height="86" rx="3" fill="#264f45" stroke="none" stroke-width="1"/>
+<rect x="340" y="473" width="7" height="79" rx="2" fill="#709b87" stroke="none" stroke-width="1"/>
+<rect x="368" y="472" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="486" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="500" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="514" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="528" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="542" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="337" y="559" width="29" height="86" rx="3" fill="#264f45" stroke="none" stroke-width="1"/>
+<rect x="340" y="562" width="7" height="79" rx="2" fill="#709b87" stroke="none" stroke-width="1"/>
+<rect x="368" y="561" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="575" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="589" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="603" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="617" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="631" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="337" y="648" width="29" height="86" rx="3" fill="#264f45" stroke="none" stroke-width="1"/>
+<rect x="340" y="651" width="7" height="79" rx="2" fill="#709b87" stroke="none" stroke-width="1"/>
+<rect x="368" y="650" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="664" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="678" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="692" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="706" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="720" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="337" y="737" width="29" height="86" rx="3" fill="#264f45" stroke="none" stroke-width="1"/>
+<rect x="340" y="740" width="7" height="79" rx="2" fill="#709b87" stroke="none" stroke-width="1"/>
+<rect x="368" y="739" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="753" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="767" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="781" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="795" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="809" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="337" y="826" width="29" height="86" rx="3" fill="#264f45" stroke="none" stroke-width="1"/>
+<rect x="340" y="829" width="7" height="79" rx="2" fill="#709b87" stroke="none" stroke-width="1"/>
+<rect x="368" y="828" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="842" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="856" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="870" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="884" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="368" y="898" width="4" height="11" rx="0" fill="#8db1b3" stroke="none" stroke-width="1"/>
+<rect x="49" y="363" width="214" height="126" rx="4" fill="#dfd0b7" stroke="none" stroke-width="1"/>
+<text transform="translate(155,430) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="600" font-size="20" fill="#193d37" letter-spacing="0" text-anchor="middle">Doughnuts</text>
+<rect x="49" y="498" width="223" height="108" rx="4" fill="#fffdfa" stroke="none" stroke-width="1"/>
+<text transform="translate(154,545) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="600" font-size="20" fill="#193d37" letter-spacing="0" text-anchor="middle">Atrium</text>
+<text transform="translate(154,572) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="500" font-size="17" fill="#52645c" letter-spacing="0" text-anchor="middle">recess</text>
+<rect x="49" y="615" width="214" height="88" rx="5" fill="#dfd0b7" stroke="none" stroke-width="1"/>
+<text transform="translate(154,666) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="600" font-size="19" fill="#193d37" letter-spacing="0" text-anchor="middle">Chocolates</text>
+<rect x="49" y="711" width="214" height="193" rx="5" fill="#dfd0b7" stroke="none" stroke-width="1"/>
+<text transform="translate(154,800) rotate(0)" font-family="Georgia, DejaVu Serif" font-weight="700" font-size="23" fill="#193d37" letter-spacing="0" text-anchor="middle">DeLaurenti</text>
+<text transform="translate(154,826) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="500" font-size="17" fill="#52645c" letter-spacing="0" text-anchor="middle">Food &amp; wine</text>
+<text transform="translate(325,621) rotate(-90)" font-family="DM Sans, DejaVu Sans" font-weight="600" font-size="18" fill="#264f45" letter-spacing="0" text-anchor="middle">Economy Market</text>
+<rect x="330" y="891" width="43" height="29" rx="2" fill="#cc9b59" stroke="none" stroke-width="1"/>
+<text transform="translate(229,945) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="700" font-size="16" fill="#52645c" letter-spacing="0" text-anchor="middle">Newsstand</text>
+<path d="M287 940L339 914" stroke="#52645c" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text transform="translate(565,648) rotate(-90)" font-family="DM Sans, DejaVu Sans" font-weight="600" font-size="17" fill="#52645c" letter-spacing="0" text-anchor="middle">Covered walk</text>
+<text transform="translate(701,542) rotate(0)" font-family="Georgia, DejaVu Serif" font-weight="700" font-size="25" fill="#193d37" letter-spacing="0" text-anchor="middle">Pike Street</text>
+<circle cx="615" cy="632" r="22" fill="#c08c72" stroke="#fffdfa" stroke-width="2"/>
+<path d="M615 632l20 0" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 632l10.000000000000002 17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 632l-9.999999999999996 17.320508075688775" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 632l-20 2.4492935982947065e-15" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 632l-10.000000000000009 -17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 632l10.000000000000002 -17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="748" cy="632" r="22" fill="#c08c72" stroke="#fffdfa" stroke-width="2"/>
+<path d="M748 632l20 0" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 632l10.000000000000002 17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 632l-9.999999999999996 17.320508075688775" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 632l-20 2.4492935982947065e-15" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 632l-10.000000000000009 -17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 632l10.000000000000002 -17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="615" cy="687" r="22" fill="#c08c72" stroke="#fffdfa" stroke-width="2"/>
+<path d="M615 687l20 0" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 687l10.000000000000002 17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 687l-9.999999999999996 17.320508075688775" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 687l-20 2.4492935982947065e-15" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 687l-10.000000000000009 -17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 687l10.000000000000002 -17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="748" cy="687" r="22" fill="#c08c72" stroke="#fffdfa" stroke-width="2"/>
+<path d="M748 687l20 0" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 687l10.000000000000002 17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 687l-9.999999999999996 17.320508075688775" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 687l-20 2.4492935982947065e-15" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 687l-10.000000000000009 -17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 687l10.000000000000002 -17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="615" cy="742" r="22" fill="#c08c72" stroke="#fffdfa" stroke-width="2"/>
+<path d="M615 742l20 0" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 742l10.000000000000002 17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 742l-9.999999999999996 17.320508075688775" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 742l-20 2.4492935982947065e-15" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 742l-10.000000000000009 -17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 742l10.000000000000002 -17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="748" cy="742" r="22" fill="#c08c72" stroke="#fffdfa" stroke-width="2"/>
+<path d="M748 742l20 0" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 742l10.000000000000002 17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 742l-9.999999999999996 17.320508075688775" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 742l-20 2.4492935982947065e-15" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 742l-10.000000000000009 -17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 742l10.000000000000002 -17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="615" cy="797" r="22" fill="#c08c72" stroke="#fffdfa" stroke-width="2"/>
+<path d="M615 797l20 0" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 797l10.000000000000002 17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 797l-9.999999999999996 17.320508075688775" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 797l-20 2.4492935982947065e-15" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 797l-10.000000000000009 -17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 797l10.000000000000002 -17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="748" cy="797" r="22" fill="#c08c72" stroke="#fffdfa" stroke-width="2"/>
+<path d="M748 797l20 0" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 797l10.000000000000002 17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 797l-9.999999999999996 17.320508075688775" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 797l-20 2.4492935982947065e-15" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 797l-10.000000000000009 -17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M748 797l10.000000000000002 -17.32050807568877" stroke="#fffdfa" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="849" y="472" width="73" height="442" rx="6" fill="#193d37" stroke="none" stroke-width="1"/>
+<text transform="translate(893,697) rotate(-90)" font-family="DM Sans, DejaVu Sans" font-weight="600" font-size="21" fill="#fff" letter-spacing="0" text-anchor="middle">Corner Market</text>
+<text transform="translate(654,864) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="600" font-size="16" fill="#52645c" letter-spacing="0" text-anchor="middle">Information</text>
+<path d="M582 858H545" stroke="#52645c" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M556 292L512 322Q501 337 474 337H344Q307 337 307 369V900Q307 950 365 960" stroke="#fffdfa" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M556 292L512 322Q501 337 474 337H344Q307 337 307 369V900Q307 950 365 960" stroke="#bd4325" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M296 472l11 13l11 -13" stroke="#bd4325" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M296 764l11 13l11 -13" stroke="#bd4325" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M407 328L395 337L407 346" stroke="#bd4325" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M353 948L369 961L349 969" stroke="#bd4325" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g data-stop="0">
+<circle cx="556" cy="292" r="22" fill="#bd4325" stroke="#fffdfa" stroke-width="4"/>
+<text transform="translate(556,299) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="700" font-size="20" fill="#fff" letter-spacing="0" text-anchor="middle">1</text>
+</g>
+<g data-stop="1">
+<circle cx="440" cy="337" r="22" fill="#bd4325" stroke="#fffdfa" stroke-width="4"/>
+<text transform="translate(440,344) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="700" font-size="20" fill="#fff" letter-spacing="0" text-anchor="middle">2</text>
+</g>
+<g data-stop="2">
+<circle cx="307" cy="780" r="22" fill="#bd4325" stroke="#fffdfa" stroke-width="4"/>
+<text transform="translate(307,787) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="700" font-size="20" fill="#fff" letter-spacing="0" text-anchor="middle">3</text>
+</g>
+<g data-stop="3">
+<circle cx="380" cy="961" r="22" fill="#bd4325" stroke="#fffdfa" stroke-width="4"/>
+<text transform="translate(380,968) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="700" font-size="20" fill="#fff" letter-spacing="0" text-anchor="middle">4</text>
+</g>
+<rect x="600" y="307" width="231" height="153" rx="10" fill="#fffdfa" stroke="none" stroke-width="1"/>
+<text transform="translate(620,341) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="700" font-size="20" fill="#193d37" letter-spacing="0" text-anchor="start">Under the clock</text>
+<text transform="translate(620,376) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="500" font-size="17" fill="#52645c" letter-spacing="0" text-anchor="start">Stay level past</text>
+<text transform="translate(620,400) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="500" font-size="17" fill="#52645c" letter-spacing="0" text-anchor="start">the stairs. Turn left</text>
+<text transform="translate(620,424) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="500" font-size="17" fill="#52645c" letter-spacing="0" text-anchor="start">at MarketSpice.</text>
+<path d="M580 294L602 322" stroke="#bd4325" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M45 1091H101" stroke="#bd4325" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text transform="translate(116,1097) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="600" font-size="18" fill="#193d37" letter-spacing="0" text-anchor="start">Main-level walk</text>
+<path d="M333 1091H382" stroke="#307686" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 9"/>
+<text transform="translate(398,1097) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="600" font-size="18" fill="#193d37" letter-spacing="0" text-anchor="start">Lower road</text>
+<text transform="translate(920,1097) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="600" font-size="17" fill="#52645c" letter-spacing="0" text-anchor="end">View from First Avenue</text>
+<text transform="translate(45,1130) rotate(0)" font-family="DM Sans, DejaVu Sans" font-weight="400" font-size="16" fill="#52645c" letter-spacing="0" text-anchor="start">Schematic of the Blender model. Stall positions and dimensions are approximate.</text>
+</svg>

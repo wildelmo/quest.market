@@ -1,6 +1,6 @@
 import * as T from "./vendor/three.module.min.js";
-import { loadMarket } from "./world.js?v=3";
-import { places, spawn, ground, move, arc } from "./navigation.js";
+import { loadMarket } from "./world.js?v=5";
+import { places, spawn, ground, move, arc } from "./navigation.js?v=5";
 const query = new URLSearchParams(location.search);
 const withPeople = query.get("crowd") === "1";
 const $ = (id) => document.getElementById(id),
@@ -9,7 +9,10 @@ const $ = (id) => document.getElementById(id),
   ui = $("hud"),
   help = $("help"),
   status = $("status");
-let selected = 0,
+let selected = Math.max(
+    0,
+    places.findIndex((p) => p.slug === query.get("start")),
+  ),
   state,
   market,
   promise,
@@ -61,7 +64,7 @@ let aiming = null,
 function choose(id) {
   selected = (id + places.length) % places.length;
   const p = places[selected];
-  $("cover").src = "./assets/cover" + p.cover + ".webp?v=3";
+  $("cover").src = "./assets/cover" + p.cover + ".webp?v=5";
   buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === selected));
   if (market) {
     state = spawn(market.grid, selected);
@@ -77,12 +80,14 @@ places.forEach((p, id) => {
   const el = document.createElement("button");
   el.className = "stop";
   el.innerHTML =
-    '<img alt="" src="./assets/cover' + p.cover + '.webp?v=3">' + p.title;
+    '<img alt="" src="./assets/cover' + p.cover + '.webp?v=5">' + p.title;
   el.onclick = () => choose(id);
   buttons.push(el);
   $("stops").appendChild(el);
 });
 choose(selected);
+if (selected)
+  buttons[selected].scrollIntoView({ block: "nearest", inline: "center" });
 function controls(message = "") {
   $("helptitle").textContent = message ? "Enter VR" : "Controls";
   $("capability").textContent = message;
@@ -156,7 +161,10 @@ addEventListener("keydown", (e) => {
     home();
     return;
   }
-  if (e.code.match(/^Digit[1-5]$/)) choose(Number(e.key) - 1);
+  if (/^Digit[1-9]$/.test(e.code)) {
+    const id = Number(e.code.slice(-1)) - 1;
+    if (id < places.length) choose(id);
+  }
   if (e.code === "KeyH") controls();
   if (e.code.startsWith("Arrow")) e.preventDefault();
   keys.add(e.code);

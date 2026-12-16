@@ -18,8 +18,8 @@ if os.getenv("NO_PEOPLE") == "1":
             for child in rig.children_recursive:
                 child.hide_render = True
 out.mkdir(exist_ok=True, parents=True)
-# The two tours use representative frames, all other cameras are static.
-frames = {"08": 409, "00": 564}
+# The three tours use representative frames, all other cameras are static.
+frames = {"08": 409, "16": 315, "00": 564}
 for view in os.getenv("VIEWS", "00 01 02 03 04 05 06 07 08 09 10").split():
     s.render.resolution_y = int(s.render.resolution_x * (0.69 if view == "05" else 0.5625))
     s.camera = next(o for o in s.objects if o.type == "CAMERA" and o.name.startswith(view))

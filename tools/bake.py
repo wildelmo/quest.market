@@ -67,13 +67,17 @@ p, i, n, s = p[ok], i[ok], n[ok], s[ok]
 n[~s] = unit(face[ok][~s])[:, None, :]
 n[s] = unit(n[s])
 # Group long triangles by longest edge, splitting off position samples for the lighting.
-sel = np.where(size[ok] > 0.153)[0]
+limewash = next(idx for idx, m in enumerate(meta["materials"]) if m[0] == "limewash")
+sel = np.where((size[ok] > 0.153) | (i == limewash))[0]
 main = np.ones(len(p), dtype=bool)
 main[sel] = False
 q, j, h = p[sel], i[sel], n[sel]
 for iteration in range(15):
     ar = length(np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]))
     split = ar > np.where((q[:, :, 2].mean(1) < 5) & (q[:, :, 1].mean(1) > -36), 0.42, 3.4)
+    # Long thin pieces of the curved wall need more than two lighting samples
+    # between floor and ceiling. Subdivide by span as well as face area.
+    split |= (j == limewash) & (np.ptp(q[:, :, 2], axis=1) > 0.47)
     if not split.any():
         break
     pos = q[split]
@@ -208,6 +212,15 @@ for r, faces in enumerate(groups):
     v = verts[:, :6].copy().view("<u2") * scale + low
     vn = verts[:, 6:9].view("i1").astype("f") / 127
     light = bake(v, vn)
+    # Smooth indirect lighting across the joints of adjacent plaster panels.
+    # Keep opposing faces separate and do this offline to avoid per-frame work.
+    wall = (verts[:, 9] == limewash) & (abs(vn[:, 2]) < 0.1)
+    if wall.any():
+        points = np.c_[v[wall], vn[wall] * 0.56]
+        dist, ids = cKDTree(points).query(points, k=list(range(1, min(len(points), 16) + 1)))
+        weights = np.exp(-((dist / 0.38) ** 2))
+        weights /= weights.sum(axis=1, keepdims=True)
+        light[wall] = np.rint((light[wall][ids] * weights[:, :, None]).sum(axis=1))
     content.extend(np.c_[verts, light].tobytes())
     content.extend(idx.astype("<u4" if len(v) > 65535 else "<u2").tobytes())
     table.append([low.tolist(), scale.tolist(), len(v), counts, centers[faces, :2].mean(0).tolist()])

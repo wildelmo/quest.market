@@ -527,6 +527,7 @@ for part in [
     "crowd",
     "street",
     "daylight",
+    "economy",
     "xr_export" if XR_BUILD else "finish",
 ]:
     build(part)

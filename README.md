@@ -1,10 +1,22 @@
 # Pike Place Market in WebXR
 
-[Open the walk in Meta Quest Browser or on a screen](https://wildelmo.github.io/quest.market/) · [Download the packed Blender scene (81 MiB)](https://raw.githubusercontent.com/wildelmo/quest.market/main/Pike%20Place.blend)
+[Open the published walk](https://wildelmo.github.io/quest.market/) · [Packed Blender scene](Pike%20Place.blend)
 
 ![Main Arcade, Seattle. Blender Cycles render.](docs/assets/cover02.webp)
 
-This independent Blender study connects a section of Seattle's Main Arcade to Pike Street, the split-level approach past Market Theater, and the bend into Post Alley. The market is reconstructed by eye from reference photographs. The vendor mix, times, prices, grades, stair count and waterfront are approximate. The umbrella tables reflect the pedestrian configuration of Pike Street.
+This independent Blender study connects Seattle’s Main Arcade to Economy Market, First Avenue, Pike Street, the split-level approach past Market Theater, and the bend into Post Alley. The market is reconstructed by eye from reference photographs. The vendor mix, times, prices, grades, stair count and waterfront are approximate. The umbrella tables reflect the pedestrian configuration of Pike Street.
+
+## Walk the main level
+
+[View the main-level route](docs/route.svg)
+
+Start [under the clock](https://wildelmo.github.io/quest.market/?start=clock). The fish display is to your right. Stay level past the stairs and follow the bridge windows toward the spice counter. Turn left there to walk through [Economy Market](https://wildelmo.github.io/quest.market/?start=economy). The stalls along the windows overlook Lower Pike. Continue past the arched openings to the newsstand at [First Avenue](https://wildelmo.github.io/quest.market/?start=first).
+
+The same route runs in reverse. Enter beside the newsstand, keep the windows to your right and turn right at the end to return to the fish counter. In Blender, camera 16 follows this route from the clock to First Avenue. Cameras 12–15 show the four main viewpoints. The side passage through the arches is a short recess. The rest of the Economy Atrium and the full lower shopping levels are outside this model.
+
+## Walk below the bridge
+
+Choose [Lower Pike](https://wildelmo.github.io/quest.market/?start=lower) to follow the ramp down past Il Bistro. At the theater doors, turn left to reach the Gum Wall or look back uphill toward the angled coffee window and stairs. Camera 11 faces uphill. The [reference guide](REFERENCES.md) links to the market map, panoramic photographs and interior views.
 
 ## Walk through the market
 
@@ -19,7 +31,7 @@ Pick a starting point on the launch screen. In **Meta Quest Browser**, open the 
 | Trigger | Hold to aim, release on a marked destination to teleport |
 | A / X | Next or previous starting place |
 | B | Exit VR |
-| Screen | Start walking, drag to look and use WASD to move. Left and right arrows turn. Press 1–5 to switch places, Esc to return. |
+| Screen | Start walking, drag to look and use WASD to move. Left and right arrows turn. Press 1–8 to switch places, Esc to return. |
 | Touch screen | Drag to look, use the lower-left circle to move |
 
 You can descend beside the raised walkway to reach the theater, turn left under the covered bridge by the espresso counter, then continue to the Gum Wall. Two overlapping navigation surfaces support both levels at the bridge. Movement uses the fixed scenery for collision. If enabled, people can walk through you.
@@ -44,4 +56,4 @@ The starting points use Cycles renders of the market with the people hidden. The
 
 [Build the Blender scene and WebXR assets](BUILD.md) · [Study the reference photographs and credits](REFERENCES.md)
 
-The full scene includes 15 principal stalls, 104 animated people and two 40-second camera walks. The Blender generator and source assets live in `src/` and `assets/`. GitHub Pages publishes only `docs/`. After changing the model, regenerate the runtime assets before pushing to main.
+The full scene includes 15 principal arcade stalls, the Economy Market shopfronts, 104 animated people and three 40-second camera walks. The Blender generator and source assets live in `src/` and `assets/`. GitHub Pages publishes only `docs/`. After changing the model, regenerate the runtime assets before pushing to main.

@@ -2,9 +2,7 @@ import * as T from "./vendor/three.module.min.js";
 const vec = (v) => ({ value: v }),
   a = (x, n, norm = false) => new T.BufferAttribute(x, n, norm);
 async function binary(name) {
-  const r = await fetch(
-    "./assets/" + name + ".gzbin?v=" + (name === "info" ? 3 : 2),
-  );
+  const r = await fetch("./assets/" + name + ".gzbin?v=5");
   if (!r.ok) throw Error(name + " failed to download (" + r.status + ")");
   return new Response(
     r.body.pipeThrough(new DecompressionStream("gzip")),
@@ -51,6 +49,9 @@ function palette(mats) {
     oak: [5, 2],
     lead: [6, 1.5],
     plaster: [3, 3.8],
+    limewash: [3, 3.6],
+    vault: [6, 1.2],
+    vitreous: [5, 1.7],
     iron: [6, 1.3],
     fir: [5, 1.76],
     sage: [6, 2.12],
@@ -58,6 +59,8 @@ function palette(mats) {
     bronze: [6, 1.1],
     canvas: [3, 1.7],
     tar: [3, 2],
+    quarry: [3, 2.85],
+    coffee: [5, 1.1],
   };
   mats.forEach(([name, r, g, b, rough, metal, glow], i) => {
     const [layer, scale] = skins[name] || [-1, 1];
@@ -71,6 +74,11 @@ function palette(mats) {
       "paint",
       "iron",
       "plaster",
+      "limewash",
+      "vault",
+      "vitreous",
+      "quarry",
+      "coffee",
       "canvas",
     ].includes(name)
       ? 0.34

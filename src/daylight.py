@@ -149,7 +149,9 @@ for k, m in materials.items():
     rough = fx("MapRange", -415, -678)
     connect(noise.outputs[0], rough.inputs[0])
     lo, hi = (
-        (0.117, 0.515)
+        (0.269, 0.688)
+        if k == "clinker"
+        else (0.117, 0.515)
         if k in wet
         else (0.153, 0.383)
         if k == "tiles"

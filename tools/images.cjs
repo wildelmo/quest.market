@@ -38,7 +38,7 @@ async function atlas() {
   }
 }
 async function covers() {
-  for (const id of ["02", "01", "03", "06", "07"])
+  for (const id of ["02", "01", "03", "06", "07", "14", "12", "15"])
     await sharp("views/empty/" + id + ".png")
       .webp({ quality: 90 })
       .toFile(to + "/cover" + id + ".webp");

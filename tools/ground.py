@@ -58,12 +58,18 @@ upper = (
     | box(x, y, 1.28, 7.1, 22.57, 27.41)
     | box(x, y, 5.96, 15.12, -2.39, 41.67)
     | box(u, v, 0.04, 37.47, -1.49, 17.26)
-    | box(u, v, 32.09, 37.6, -8.84, 0)
-    | box(u, v, -1, 2.06, -4.22, -1.24)
+    | box(u, v, 32.09, 37.6, -21.72, 0)
+    # Across the theater and back along the glazed Economy Market wing.
+    | box(x, y, -3.58, 5.48, -8.96, -4.42)
+    | box(u, v, -2.14, 2.06, -14.89, -1.24)
+    | box(u, v, 1.5, 32.53, -15.71, -11.19)
+    | box(u, v, 8.6, 14.55, -19.75, -15.4)
 )
 Z = np.where((x > 7) & (v > 1.7), -0.026, 0)
 U = layer(upper, Z, True)
 lower = box(u, v, -6.18, 32.449, -9.131, -2.047) | box(u, v, -6.05, -0.634, -34, -8.49)
+# Exclude the enclosed coffee shop and the inaccessible space behind the stair wall.
+lower &= (u >= 7.86) | (v < -3.96 + np.clip((u - 2.07) / 5.79, 0, 1) * 0.54)
 Z = np.where(u < 0, -4.392 + np.minimum(0, v + 30.6) * 0.04, -4.394 + np.minimum(32, u) * 4.36 / 32)
 L = layer(lower, Z)
 # Suppress isolated pockets of floor behind counters.

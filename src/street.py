@@ -32,9 +32,21 @@ def rail(a, b, h=1.04):
         rod(a + t * up, b + t * up, 0.037, "iron", 10)
 
 
-def muntins(p, w, h, k="sage", nx=7, ny=4):
+def muntins(p, w, h, k="sage", nx=7, ny=4, clear=False):
     x, y, z = p
-    box(p, (w, 0.078, h), "windows")
+    if clear:
+        # Single reflective sheet in Cycles. Leave the lights open in XR
+        # to keep sightlines through the shop windows without alpha sorting.
+        if not XR_BUILD:
+            poly(
+                [
+                    (x + dx * w, y, z + dz * h)
+                    for dx, dz in [(-0.5, -0.5), (0.5, -0.5), (0.5, 0.5), (-0.5, 0.5)]
+                ],
+                "shop glass",
+            )
+    else:
+        box(p, (w, 0.078, h), "windows")
     for u in range(nx + 1):
         box((x + (u / nx - 0.5) * w, y - 0.069, z), (0.035, 0.064, h), k)
     for v in range(ny + 1):
@@ -63,6 +75,15 @@ def flypost(p, w, h):
             box((0, -0.011, h * (-0.316 - 0.065 * j)), (w * 0.81, 0.005, 0.012), "iron")
 
 
+if not XR_BUILD:
+    mat("shop glass", "b2c9d4", 0.088, 0.87)
+    glass = materials["shop glass"].node_tree
+    film = glass.nodes.new("ShaderNodeMixShader")
+    film.inputs[0].default_value = 0.085
+    glass.links.new(glass.nodes.new("ShaderNodeBsdfTransparent").outputs[0], film.inputs[1])
+    glass.links.new(glass.nodes.get("Principled BSDF").outputs[0], film.inputs[2])
+    glass.links.new(film.outputs[0], glass.nodes.get("Material Output").inputs[0])
+
 with frame(PIVOT, ANGLE):
     # The raised walkway remains at market level while Lower Pike drops by about 4.3m.
     length = 32
@@ -81,24 +102,26 @@ with frame(PIVOT, ANGLE):
     for x in range(0, 31, 3):
         box((x, -1.87, -2.3), (0.17, 0.18, 4.65), "sage")
     rail((2.15, -1.665, 0.01), (31.83, -1.665, 0.01))
-    for i in range(154):
-        x = U(0.6, 13.24)
-        z = U(-2.28, -0.24)
-        with frame((x, -1.86 - 0.002 * i / 36, z), 0, 0, U(-0.24, 0.24)):
+    # The poster wall runs to the steps. Its bottom follows the rising street.
+    for i in range(243):
+        x = U(5.65, 16.32)
+        z = -4.39 + x * 4.36 / 32 + U(0.19, 2.29)
+        with frame((x, -1.86 - 0.00031 * i, min(-0.30, z)), 0, 0, U(-0.24, 0.24)):
             box(
                 (0, 0, 0),
-                (U(0.055, 0.24), 0.008, U(0.08, 0.304)),
-                pick(["ink", "cream", "paper", "red", "white", "granite", "iron"]),
+                (U(0.135, 0.42), 0.008, U(0.16, 0.503)),
+                pick(["ink", "cream", "paper", "red", "white", "granite", "iron", "bordeaux"]),
             )
-    for i in range(14):
-        flypost((0.41 + i * 0.67, -1.90, U(-1.48, -0.51)), 0.34, 0.49)
+    for i in range(31):
+        x = U(6.15, 15.42)
+        flypost((x, -1.95 - i * 0.0012, U(-3.94 + x * 4.36 / 32, -0.48)), U(0.3, 0.48), U(0.39, 0.64))
     # Tunnel and the 90-degree turn toward the Gum Wall
     box((-3.41, -6.14, -4.528), (6.95, 8.09, 0.26), "clinker")
     box((-3.36, -19.85, -4.531), (6.92, 21.84, 0.26), "clinker")
     for x in [-6.36, -0.4]:
         box((x, -19.95, -4.384), (0.84, 21.89, 0.168), "cement")
-    box((-6.81, -16.11, -0.31), (0.34, 29.18, 9.12), "masonry")
-    box((-0.018, -20.2, -0.21), (0.29, 21.45, 9.02), "masonry")
+    box((-6.81, -21.07, -0.31), (0.34, 19.26, 9.12), "masonry")
+    box((-0.018, -20.2, -2.42), (0.29, 21.45, 4.60), "masonry")
     box((-3.34, -16.85, -0.259), (6.7, 27.61, 0.32), "rafters")
     for y in range(-29, -7, 2):
         box((-3.38, y, -0.562), (6.85, 0.203, 0.382), "fir")
@@ -107,8 +130,8 @@ with frame(PIVOT, ANGLE):
             light((-2.94, y, -0.99), 74, 0.45, "ffd292", name="Underpass")
     for x in [-5.83, -4.69, -1.28]:
         rod((x, -30, -0.578), (x, -7.32, -0.578), 0.096, "tin", 10)
-    for j in range(10):
-        y = -12 - j * 1.856
+    for j in range(9):
+        y = -13.06 - j * 1.97
         with frame((-6.57, y, -2.39), pi / 2):
             if j % 3:
                 muntins((0, 0, 0), 1.46, 2.092, "iron", 4, 4)
@@ -118,49 +141,15 @@ with frame(PIVOT, ANGLE):
             box((0, -0.056, 1.31), (1.81, 0.182, 0.122), "granite")
             rod((0.83, -0.22, -1.94), (0.83, -0.22, 1.68), 0.054, "iron")
             if j % 3 == 0:
-                label("POST ALLEY", (0, -0.226, 1.545), 1.43, 0.20, "strip", "bold")
                 light((0, -0.75, 0.84), 36, 0.39, "ffca78", (0, 0, -0.21))
-    # Small service counter next to the bend
-    with frame((-6.51, -7.06, -4.364), pi / 2):
-        box((0, -0.065, 1.18), (3.73, 0.27, 2.71), "fir")
-        muntins((0, -0.24, 1.57), 3.31, 1.823, "cream", 6, 3)
-        board((0, -0.31, 2.808), 3.76, 0.514, "ink", "brass")
-        label("GHOST ALLEY ESPRESSO", (0, -0.37, 2.816), 3.47, 0.26, "strip", "roman")
-        box((0, -0.381, 0.941), (3.64, 0.623, 0.135), "pine")
-        for j in range(9):
-            cyl((-0.84 + j * 0.191, -0.53, 1.128), 0.059, 0.218, "cream", 10, 0.079)
-        light((0, -0.784, 2.49), 57, 1.3, "ffc17c", (0, -0.42, 0.92))
-    # A compact patch of modeled gum in the brick recesses down the alley
-    with frame((-0.197, -17.8, -4.27), -pi / 2):
-        for i in range(2258):
-            xx = U(-5.21, 5.21)
-            z = U(0.42, 2.24) + 0.175 * sin(xx * 2.1)
-            egg(
-                (xx, -U(0.006, 0.033), z),
-                (U(0.019, 0.057), 0.031, U(0.02, 0.068)),
-                pick(["rose", "white", "aqua", "red", "butter", "lilac", "yellow", "green"]),
-                6,
-                4,
-            )
-        for z in [0.25, 2.72]:
-            box((0, -0.08, z), (11.12, 0.183, 0.125), "iron")
-        light((0, -1.8, 2.81), 85, 4, "fff5ed", (0, 0, 1.46), length=1.04)
-    # Curve at the foot of the bridge. The theater fascia hangs over the outer radius.
-    box((-3.5, -2.035, -2.18), (7.18, 0.435, 4.41), "plaster")
-    radius = 3.03
-    curve = [
-        (-radius + radius * cos(t * pi / 24), -5.17 + radius * sin(t * pi / 24), 0) for t in range(13)
-    ]
-    for a, b in pairwise(curve):
-        beam((a[0], a[1], -2.14), (b[0], b[1], -2.14), 0.226, "plaster", 4.286)
-        beam((a[0], a[1], -0.48), (b[0], b[1], -0.48), 0.33, "sage", 0.24)
-        beam((a[0], a[1], -3.98), (b[0], b[1], -3.98), 0.279, "iron", 0.54)
+    # Model the concave coffee window and opposing brick return together.
+    build("underpass")
     # Skybridge grid over the marquee connects to Economy Market on the south.
     box((-2.54, -8.95, -0.224), (9.014, 14.2, 0.443), "cement")
     box((-2.54, -8.97, 4.29), (9.042, 14.28, 0.36), "cement")
     with frame((2.074, -7.09, 0), pi / 2):
         box((0, 0, 0.381), (5.01, 0.22, 0.762), "sage")
-        muntins((0, 0, 2.38), 5.0, 3.258, "cream", 8, 5)
+        muntins((0, 0, 2.38), 5.0, 3.258, "cream", 8, 5, clear=True)
         box((0, -0.059, 3.99), (4.91, 0.167, 0.22), "fir")
         board((0, -0.27, 0.23), 4.153, 0.574, "bordeaux", "iron")
         label("MARKET  THEATER", (0, -0.311, 0.242), 3.836, 0.351, "shade", "deco", 0.016)
@@ -176,36 +165,33 @@ with frame(PIVOT, ANGLE):
             rod((xx, -0.25, -0.07), (xx, -0.744, 0.018), 0.035, "iron")
             cyl((xx, -0.722, -0.073), 0.142, 0.167, "tin", 16, 0.054)
             light((xx, -0.72, -0.175), 3, 0.21, "ffe0bf", (xx, -0.129, -0.89))
-        cyl((-1.93, -0.257, -2.275), 0.104, 4.32, "iron")
-        with frame((-1.93, -0.392, -1.546), 0, 0, pi / 4):
+        cyl((-1.24, -0.257, -2.275), 0.107, 4.32, "vault")
+        with frame((-1.24, -0.392, -1.546), 0, 0, pi / 4):
             box((0, 0, 0), (0.687, 0.056, 0.687), "gold", 0.021)
-        label("11' 3”", (-1.93, -0.437, -1.541), 0.606, 0.157, "ink", "bold")
-        board((-1.93, -0.42, -2.254), 0.96, 0.212, "fir", "cream", 0.017)
-        label("Post Alley", (-1.93, -0.473, -2.254), 0.816, 0.14, "white", "thin")
+        label("11' 3”", (-1.24, -0.437, -1.541), 0.606, 0.157, "ink", "bold")
+        board((-1.24, -0.42, -2.254), 0.96, 0.212, "fir", "cream", 0.017)
+        label("Post Alley", (-1.24, -0.473, -2.254), 0.816, 0.14, "white", "thin")
         light((0, -2.05, 2.74), 46, 1.961, "ffdfba", (0, 0, 0.38))
-    light((-0.621, -7.25, -0.796), 93, 2.2, "ffe6c3", (-3.27, -5.36, -3.2), "Bend • bounce")
+    light((-1.15, -7.16, -1.193), 85, 2.1, "e4edff", (-0.84, -9.45, -2.77), "Bend • bounce")
     # Glazed upper facade and stepped storefronts on the left of the descent
     with frame((16, -9.59, 0), pi):
-        box((0, 0.92, 2), (32.43, 1.87, 14), "plaster")
+        # Lower shop backs stop at the floor slab. The upper windows
+        # return into the bridge at u=2.07, not across the passage.
+        box((0, 0.92, -2.56), (32.10, 1.87, 4.88), "plaster")
+        box((0, 0.92, 6.56), (32.33, 1.87, 4.88), "plaster")
         for i in range(8):
             x = -14 + 4 * i
             window(x, 6.571, 2.53, 1.941, "iron")
-            muntins((x, -0.128, 2.388), 4.012, 3.198, "cream", 7, 5)
-            box((x, -0.164, 0.37), (4, 0.22, 0.761), "sage")
+            bay = 2 if i == 7 else 4
+            mid = x + bay / 2 - 2
+            muntins((mid, -0.128, 2.388), bay, 3.198, "cream", 7 if bay == 4 else 4, 5, clear=True)
+            box((mid, -0.164, 0.37), (bay, 0.22, 0.761), "sage")
             if i >= 3:
                 base = -drop * (i + 0.5) / 8
                 box((x, -0.113, base / 2), (3.934, 0.184, abs(base)), "fir")
                 if i >= 5:
                     window(x, base * 0.5, 3.42, min(2.76, abs(base) * 0.795), "iron", -0.223)
                     box((x, -0.466, -0.342), (3.82, 0.765, 0.13), "fir")
-                    label(
-                        ["DINNER", "WINE", "IL BISTRO"][i - 5],
-                        (x, -0.872, -0.352),
-                        2.21,
-                        0.148,
-                        "strip",
-                        "roman",
-                    )
                     light((x, -0.892, -0.494), 26, 0.408, "ffc18d")
         for z, k in [
             (0, "fir"),
@@ -215,14 +201,14 @@ with frame(PIVOT, ANGLE):
             (8.83, "iron"),
             (9.06, "cream"),
         ]:
-            box((0, -0.17, z), (32.22, 0.61, 0.157), k)
-        box((0, 6.6, 5.29), (32.33, 12.04, 7.33), "plaster")
+            box((-1, -0.17, z), (30.22, 0.61, 0.157), k)
+        box((0, 6.6, 6.55), (32.33, 12.04, 4.86), "plaster")
         for x in range(-14, 15, 5):
             box((x, 3.6, 9.31), (1.65, 2.5, 0.692), "cement")
             cyl((x, 5.63, 9.72), 0.28, 1.58, "tin")
             cyl((x, 5.63, 10.6), 0.39, 0.197, "iron")
-    front((-10, -11.8, 0), pi, 22, 13.91, "plaster", "LA SALLE HOTEL", 3)
-    box((-10, -16.3, 6.8), (21.902, 7.999, 13.72), "plaster")
+    front((-10, -11.8, 0), pi, 22, 13.91, "plaster", "LA SALLE HOTEL", 3, 4.16)
+    box((-10, -16.3, 8.91), (21.902, 7.999, 9.42), "plaster")
     with frame((-1.94, -11.02, 0), pi / 2):
         board((0, 0, 8.299), 0.838, 6.802, "ink", "cream")
         for i, ch in enumerate("LASALLE HOTEL"):
@@ -363,8 +349,10 @@ with frame(PIVOT, ANGLE):
                 6,
                 4,
             )
+    with frame((30.58, 25.63, 0), pi / 2):
+        facade(14.52, 3)
     # Service corner at First Ave
-    box((40.9, 0, 0), (4, 64, 0.062), "cement")
+    box((43.5, 0, -0.185), (23.0, 66, 0.29), "cobbles")
     front((54.9, -6.2, 0), -pi / 2, 19.4, 13.05, "masonry", "FIRST AVENUE", 3)
     for i in range(7):
         box((34.59, -0.2 + i * 2.23, -0.024), (3.72, 1.184, 0.012), "canvas")
@@ -387,9 +375,33 @@ with frame(PIVOT, ANGLE):
             for h in [0.16, 0.57, 0.937]:
                 rod(a + V((0, 0, h)), b + V((0, 0, h)), 0.036 if h > 0.9 else 0.016, "tin", 10)
             rod(a, a + V((0, 0, 0.936)), 0.017, "iron", 7)
+    for side in (-1, 1):
+        # The solid sloping cheek and soffit read from the underside of the bridge.
+        for j in range(steps):
+            a, b = flight(j / steps), flight((j + 1) / steps)
+            dy = side * 0.79
+            beam((a.x, a.y + dy, a.z - 0.374), (b.x, b.y + dy, b.z - 0.374), 0.101, "cement", 0.18)
+            beam((a.x, a.y + dy, a.z - 0.17), (b.x, b.y + dy, b.z - 0.17), 0.157, "cement", 0.34)
+            if side == 1:
+                beam(a - V((0, 0, 0.403)), b - V((0, 0, 0.403)), 1.59, "cement", 0.108)
     rail((2.07, -2.75, 0), (2.07, -1.725, 0))
     rail((2.081, -4.53, 0), (2.081, -4.385, 0))
     box((2.06, -4.524, 1.99), (0.198, 0.157, 4.1), "fir")
+
+    # The wall carries the stair until the flight sinks into the slope.
+    # Following the actual stringer avoids a black opening below the steps.
+    def cheek(t):
+        a = flight(t)
+        return V((a.x, a.y - 0.633, a.z - 0.305))
+
+    for j in range(steps):
+        a, b = cheek(j / steps), cheek((j + 1) / steps)
+        low_a = V((a.x, a.y, -4.394 + a.x * drop / length))
+        low_b = V((b.x, b.y, -4.394 + b.x * drop / length))
+        if a.z > low_a.z:
+            poly([low_a, low_b, b, a], "limewash")
+            beam(low_a + V((0, 0, 0.08)), low_b + V((0, 0, 0.08)), 0.058, "vitreous", 0.162)
+    light((2.87, -6.671, -1.931), 65, 1.923, "dfebff", (5.133, -3.529, -2.452))
     # A readable gantry above the turn
     with frame((2.113, -7.09, 0), pi / 2):
         for s in [-1, 1]:
@@ -417,24 +429,9 @@ with frame(PIVOT, ANGLE):
         label("Il Bistro", (0, -0.044, 0.073), 0.858, 0.367, "marigold", "script")
         label("DINNER", (0, -0.045, -0.218), 0.58, 0.126, "aura", "sans")
         rod((0, 0, 0.33), (0, 0, 0.767), 0.02, "iron")
-    with frame((-6.432, -6.85, -4.275), pi / 2):
-        box((0, 0.021, 1.874), (7.822, 0.031, 3.841), "plaster")
-        box((1.211, -0.25, 1.211), (1.126, 0.214, 2.376), "iron")
-        box((1.165, -0.37, 1.331), (0.821, 0.053, 1.728), "maple")
-        box((1.158, -0.415, 1.709), (0.745, 0.04, 0.831), "windows")
-        for j in range(39):
-            x = pick([U(-3.36, -1.91), U(2.09, 3.536)])
-            flypost((x, -0.041 - 0.002 * j, U(0.346, 2.571)), U(0.191, 0.454), U(0.278, 0.619))
-        egg((0.64, -0.52, 3.238), (0.21, 0.21, 0.211), "marigold")
-        chalk((1.911, -0.63, 0.532), "Espresso", ["AMERICANO", "LATTE", "MOCHA", "COLD BREW"])
-    # Additional underpass signs and light spilling in from the south
-    with frame((-6.568, -10.297, -2.486), pi / 2):
-        for i, (txt, k) in enumerate([("BARQUE", "blue"), ("ALIBI ROOM", "slate")]):
-            board((0, -0.29, 0.651 - 0.92 * i), 1.21, 0.802, k, "paper")
-            label(txt, (0, -0.336, 0.657 - 0.92 * i), 1.02, 0.21, "cream", "roman")
     light((-3.8, -13.51, -1.136), 334, 2.585, "fff3da", (-5, -10, -3.16), "Alley • daylight")
     light((-3.886, -26, -1.048), 575, 3.281, "dadfff", (-3.89, -20, -2.661), "Alley • south")
-    light((3.2, -7.5, -0.88), 31, 1.039, "ffe1c0", (-6.41, -7.5, -2.14))
+    light((5.1, -6.4, -0.12), 205, 4.15, "ffedd6", (5.2, -3.19, -2.23))
     # A round corner on the canopy and the edge of the paved plaza
     for s in [-1, 1]:
         pts = [
@@ -449,19 +446,19 @@ for i, (x, y, angle, who) in enumerate(
         (10.12, -8.31, -2.48, 1),
         (10.99, -7.93, -1.19, 11),
         (5.37, -3.98, -0.23, 4),
-        (-5.18, -7.49, -1.28, 6),
-        (-4.851, -6.385, -1.89, 7),
-        (-1.12, -15.73, 1.15, 2),
+        (-5.15, -7.21, -1.28, 6),
+        (-4.39, -6.48, -1.89, 7),
+        (-1.816, -15.73, 1.15, 2),
         (-5.18, -18.32, -0.74, 5),
         (-4.31, -19.42, 2.78, 9),
-        (-1.21, -21.17, 1.73, 3),
-        (-1.39, -20.36, 1.3, 12),
+        (-1.822, -21.17, 1.73, 3),
+        (-1.935, -20.36, 1.3, 12),
         (2.38, 0.56, 1.52, 7),
         (3.54, 0.94, -1.37, 9),
         (9.15, -0.79, -0.39, 3),
         (15.68, -0.52, 0.21, 4),
         (20.51, 0.72, 2.39, 2),
-        (26.74, -0.418, 0.319, 11),
+        (26.23, 0.883, 0.319, 11),
         (13.67, 14.12, 2.57, 6),
         (14.09, 15.137, -0.71, 8),
         (16.76, 16.88, 2.7, 7),
@@ -482,37 +479,7 @@ for i, (x, y, angle, who) in enumerate(
         person(who, "At the bend " + str(i), X, Y, angle + ANGLE, U(0.941, 1.073), Z), False, i % 4 == 0
     )
 with frame(PIVOT, ANGLE):
-    # A deep coffee counter inset under the landing
-    with frame((-6.142, -7.06, -4.36), pi / 2):
-        for l in range(10):
-            xx = l * 0.187 - 1.55
-            cyl((xx, -0.085, 1.149), 0.069, 0.274, pick(["paper", "brass", "cream", "bordeaux"]), 10)
-            cyl((xx, -0.085, 1.18), 0.072, 0.095, "ink", 10)
-            cyl((xx, -0.085, 1.293), 0.072, 0.036, "tin", 10)
-        box((-0.512, -0.083, 0.963), (2.314, 0.366, 0.136), "pine")
-        box((0.639, -0.174, 0.783), (0.37, 0.331, 1.386), "fir")
-        chalk(
-            (-0.271, -0.261, 1.879),
-            "House Blend",
-            ["ESPRESSO", "VANILLA", "CARDAMOM", "OAT MILK"],
-            0.601,
-            0.833,
-        )
-        box((1.371, -0.353, 0.191), (1.096, 0.83, 0.241), "cement")
-        box((1.371, -0.474, 0.066), (1.251, 1.133, 0.117), "granite")
-        for j in range(17):
-            t = U(-1.675, -1.055)
-            with frame((t, -0.084 - j * 0.0005, U(1.435, 2.28)), 0, 0, U(-0.27, 0.27)):
-                box((0, 0, 0), (0.156, 0.015, 0.207), pick(["gold", "cream", "paper", "ink", "red"]))
-                for q in range(4):
-                    box((0, -0.011, 0.048 - 0.029 * q), (0.111, 0.012, 0.011), "tin")
-    # Small hanging sign and poster rail
-    with frame((-1.43, -9.92, -0.679), 0):
-        board((0, 0, 0), 2.32, 0.566, "fir", "tin", 0.035)
-        label("POST ALLEY", (0, -0.073, 0), 2.014, 0.315, "cream", "roman")
-        for m in [-1, 1]:
-            rod((0.89 * m, 0, 0.181), (0.89 * m, 0, 0.674), 0.021, "iron")
-    with frame((-6.466, -13.03, -2.451), pi / 2):
+    with frame((-6.466, -13.76, -2.451), pi / 2):
         for i in range(29):
             flypost((U(-1.77, 1.64), -0.122 - i * 0.0028, U(-1.39, 1.028)), 0.373, 0.483)
     for j in range(9):
