@@ -22,6 +22,10 @@ The supplied elevated photograph establishes the view down Pike Street. With the
 
 The images span different years. For example, 1.02 is a historical view from 1972. The supplied photo shows parking beside the covered walk. The model follows the public seating configuration in 2.01 and 2.04–2.07. The angle between the approach and arcade, the 32 m long canopy, the 4.36 m grade change and the 20 stair treads are construction estimates. The rear alley, rooflines and waterfront are simplified for the views along the three walks.
 
+## Clock and channel lettering
+
+The [front view of the clock](https://images.pikeplacemarket.org/wp-content/uploads/2021/09/21073053/clock_sign-pike_place_market-1440x800-1.jpg) (2.13) sets the spacing of the three unequal rows and the clearance around the dial. The angle beside the LaSalle sign (2.09) shows the dark sides, red faces and line of glass inside each letter. Photos 2.11 and 2.15 show the smaller Farmers Market letters. Compare Blender camera 17 with the front view and camera 01 with the street views. The letter outlines, dimensions and clock time are estimates.
+
 ## Left of the clock on the main level
 
 The [official map, page 2](https://images.pikeplacemarket.org/wp-content/uploads/2026/03/11155313/MB_PPM_Visitor-Guide_CI_03-12-24-printable-TS.pdf#page=2) shows the main-level path across Lower Post Alley and its turn toward First Avenue. The map is schematic. The widths, turns, span, lettering and relative locations of individual shops are estimates. The arched side opening suggests the entry toward the atrium. Its full circulation, kitchen and separate exit are omitted.

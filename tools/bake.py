@@ -154,13 +154,17 @@ centers = p.mean(1)
 # Remove fine surfaces that are completely enclosed in stock or behind walls.
 eyes = np.load(cache / "eyes.npy").astype("f")
 eye_tree = cKDTree(eyes)
+# Preserve whole channel letters and the clock as a unit. Per-triangle LOD
+# otherwise drops a curved bowl before the longer straight stems beside it.
+sign_ids = [k for k, mat in enumerate(meta["materials"]) if mat[0].startswith("Clock sign ")]
+sign = np.isin(i, sign_ids)
 vis = np.zeros(len(p), bool)
 for start in range(0, len(p), 32000):
     sl = slice(start, start + 32000)
     loc = centers[sl]
     vs = p[sl]
     span = np.ptp(vs, axis=1).max(1)
-    hit = (span > 0.315) | np.isin(i[sl], [35, 36, 37, 38, 39, 40, 41, 42])
+    hit = sign[sl] | (span > 0.315) | np.isin(i[sl], [35, 36, 37, 38, 39, 40, 41, 42])
     _, near = eye_tree.query(loc, k=[1, 3, 8, 14, 22, 36, 62, 91, 120, 180, 250, 320])
     for j, ids in enumerate(near.T):
         todo = ~hit
@@ -181,6 +185,23 @@ _, ids, num = np.unique(codes, return_inverse=True, return_counts=True)
 sparse = num[ids] < 1200
 blocks = np.floor(centers[sparse, :2] / 15).astype(int)
 codes[sparse] = blocks[:, 0] * 1000 + blocks[:, 1] + 2000000
+# The upper stories behind the sign cross several 5 m cells. If one cell
+# drops out on First Avenue, sky shows through the windows and cornice.
+# Draw the broad architectural surfaces together, leaving the stalls local.
+x, y, z = centers.T
+span = np.ptp(p, axis=1).max(1)
+elevation = (x > -11) & (x < 7.1) & (y > -22) & (y < 26)
+wall_ids = [
+    k
+    for k, mat in enumerate(meta["materials"])
+    if mat[0] in {"masonry", "plaster", "windows", "sky glass", "fir", "rafters", "sage"}
+]
+architecture = ((z > 4.52) & (span > 0.47)) | ((z > 0) & (span > 0.6) & np.isin(i, wall_ids))
+codes[elevation & architecture] = 2500000
+# A separate draw lets the landmark stay in range across First Avenue without
+# bringing all the nearby counters and merchandise into the stereo frustum.
+sign_code = 3000000
+codes[sign[vis]] = sign_code
 order = np.argsort(codes)
 groups = np.split(order, np.flatnonzero(np.diff(codes[order])) + 1)
 table = []
@@ -192,6 +213,9 @@ for r, faces in enumerate(groups):
     scale = extent + np.sqrt(area)
     priority = np.where(scale > 0.47, 0, np.where(scale > 0.21, 1, np.where(scale > 0.087, 2, 3)))
     priority[np.isin(i[faces], [35, 36, 37, 38, 40, 41])] = 0
+    if codes[faces[0]] == sign_code:
+        priority.fill(0)
+        meta["signCell"] = r
     faces = faces[np.argsort(priority)]
     counts = [int((priority <= l).sum()) * 3 for l in range(4)]
     vs = p[faces].reshape(-1, 3)

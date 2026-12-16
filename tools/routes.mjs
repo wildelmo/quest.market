@@ -66,6 +66,7 @@ const top = follow(
     [35, 3.6],
     [34.82, 11.55],
     [21.63, 10.8],
+    [18.85, 14.25],
   ].map((p) => street(...p)),
 );
 // A wall now encloses the area beneath the top step. Test the open span

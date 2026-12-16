@@ -15,9 +15,9 @@ export const places = [
     title: "Pike Street",
     slug: "pike",
     cover: "01",
-    xy: street(21.63, 10.8),
-    yaw: 1.557,
-    pitch: 0.13,
+    xy: street(18.85, 14.25),
+    yaw: 1.768,
+    pitch: 0.154,
     height: 0,
   },
   {

@@ -6,6 +6,10 @@
 
 This independent Blender study connects Seattle’s Main Arcade to Economy Market, First Avenue, Pike Street, the split-level approach past Market Theater, and the bend into Post Alley. The market is reconstructed by eye from reference photographs. The vendor mix, times, prices, grades, stair count and waterfront are approximate. The umbrella tables reflect the pedestrian configuration of Pike Street.
 
+## See the clock
+
+Start on [Pike Street](https://wildelmo.github.io/quest.market/?start=pike) and look above the covered walk. The three rows of red letters, clock and Farmers Market lettering stay intact at all four detail levels. The canopy can hide the lower row as you walk beneath it. Blender camera 17 gives a straight-on view above the canopy. [Compare the old and new signs from three viewpoints.](assets/clock-comparison.webp)
+
 ## Walk the main level
 
 [View the main-level route](docs/route.svg)

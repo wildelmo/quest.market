@@ -53,6 +53,7 @@ The exporter writes intermediate geometry, joint tracks and image data to `/tmp/
 
 ```sh
 node tools/routes.mjs
+node tools/sign.mjs
 python -m http.server 3000 --directory docs
 ```
 
@@ -63,6 +64,8 @@ node tools/smoke.cjs
 node tools/quest.cjs
 URL='http://127.0.0.1:3000/?crowd=1' node tools/quest.cjs
 ```
+
+The sign test reads the published mesh. It checks the number of separate enamel letters in each row, the twelve clock numerals and the draw counts at all four detail levels. To render the matching front elevation, set `VIEWS="17"` in the Blender render command.
 
 The route test exercises the upper passage in both directions, the newsstand exit, the atrium recess and the existing lower paths. The menu accepts `?start=clock`, `?start=economy`, `?start=first`, `?start=fish`, `?start=arcade`, `?start=pike`, `?start=lower` and `?start=alley`.
 

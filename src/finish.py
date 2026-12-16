@@ -13,7 +13,7 @@ def camera(name, p, target, lens):
 
 
 outside = camera(
-    "01   Pike St • public clock", street_pos(21.63, 10.80, 1.68), street_pos(-1.98, 4.37, 4.68), 29
+    "01   Pike St • public clock", street_pos(18.85, 14.25, 1.62), street_pos(-1.4, 3.8, 5.15), 29
 )
 inside = camera("02   Main Arcade", (0.04, 7.26, 1.64), (-0.22, 14.87, 1.63), 21)
 seafood = camera("03   Fishmongers", (2.71, -2.66, 1.62), (-2.47, -2.33, 1.69), 24.5)
@@ -51,6 +51,12 @@ first = camera(
     street_pos(36.231, -8.516, 1.65),
     street_pos(30.116, -9.997, 2.073),
     14,
+)
+camera(
+    "17   Public Market Center • elevation",
+    street_pos(26, 0.04, 10.6),
+    street_pos(-1.3, 0.3, 8.52),
+    79,
 )
 # Turning left beside the fish market and then left again toward the newsstand.
 east = camera("16   Under the clock to First Avenue  |  40 seconds", (0, 0, 0), (0, 1, 0), 18)

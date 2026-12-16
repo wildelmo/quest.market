@@ -214,12 +214,6 @@ with frame(PIVOT, ANGLE):
         for i, ch in enumerate("LASALLE HOTEL"):
             if ch != " ":
                 label(ch, (0, -0.05, 11.31 - i * 0.501), 0.55, 0.397, "white", "classic")
-    # Upright supports of the steel neon frame and a roof service ladder
-    for side in [-1, 1]:
-        for i in range(16):
-            box((-1.98, side * 3.77, 5.08 + i * 0.277), (0.61, 0.047, 0.036), "iron")
-    for z in (5.17, 9.48):
-        box((-1.965, 0, z), (0.07, 8.015, 0.052), "iron")
 section("12 | Pike Street • covered walk and Corner Market")
 with frame(PIVOT, ANGLE):
     box((21.2, 11.43, -0.229), (42.4, 19.31, 0.393), "cobbles")

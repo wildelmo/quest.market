@@ -2,7 +2,7 @@ import * as T from "./vendor/three.module.min.js";
 const vec = (v) => ({ value: v }),
   a = (x, n, norm = false) => new T.BufferAttribute(x, n, norm);
 async function binary(name) {
-  const r = await fetch("./assets/" + name + ".gzbin?v=5");
+  const r = await fetch("./assets/" + name + ".gzbin?v=6");
   if (!r.ok) throw Error(name + " failed to download (" + r.status + ")");
   return new Response(
     r.body.pipeThrough(new DecompressionStream("gzip")),
@@ -63,7 +63,11 @@ function palette(mats) {
     coffee: [5, 1.1],
   };
   mats.forEach(([name, r, g, b, rough, metal, glow], i) => {
-    const [layer, scale] = skins[name] || [-1, 1];
+    // Negative layers have no tile. Keep aerial haze light on the neon and dial.
+    const [layer, scale] = skins[name] || [
+      name.startsWith("Clock sign ") ? -2 : -1,
+      1,
+    ];
     const weight = [
       "fir",
       "sage",
@@ -176,7 +180,7 @@ function cityShader(mats, tiles, shadows, harbour) {
   if(id==35||id==36)color=vec3(2.6,.074,.021);
   if(id==38)color=vec3(.107,1.12,3.);
   float dist=length(cameraPosition-vec3(vP.x,vP.z,-vP.y));
-  color=mix(color,vec3(.46,.55,.61),smoothstep(13.,94.,dist)*.66);
+  color=mix(color,vec3(.46,.55,.61),smoothstep(13.,94.,dist)*(props.x == -2. ? .055 : .66));
   gl_FragColor=vec4(sqrt(tonemap(color*1.24)),1.);
  }`,
   });
@@ -216,6 +220,7 @@ function city(root, info, raw, tiles, shadows, env, withPeople) {
     geo.computeBoundingSphere();
     cells.push({
       ob,
+      sign: cells.length === info.signCell,
       ranges,
       center: center || [
         geo.boundingSphere.center.x,
@@ -235,7 +240,7 @@ function city(root, info, raw, tiles, shadows, env, withPeople) {
     for (const cell of cells) {
       const { ob, ranges, center, r } = cell;
       const d = Math.hypot(x - center[0], y - center[1]);
-      ob.visible = d - r < (vr ? 35 : 52);
+      ob.visible = d - r < (vr && !cell.sign ? 35 : 52);
       if (vr) {
         if (Math.abs(x) < 4.8 && y > 5 && Math.abs(center[0]) > 8 && r < 10)
           ob.visible = false;
@@ -592,7 +597,9 @@ export async function loadMarket(scene, report, withPeople = false) {
  void main(){
    vec3 d=normalize(v);
    vec2 co=vec2(.5-(atan(-d.z,d.x)+.665)*.15915494,.5+asin(d.y)*.3183099);
-   vec3 source=texture2D(env,co).rgb;
+   // atan wraps at the seam above the clock. Its derivative would otherwise
+   // select the coarsest mip and draw a vertical line through the sky.
+   vec3 source=textureLod(env,co,0.).rgb;
    gl_FragColor=vec4(mix(source,vec3(.67,.74,.79),.15),1.);
  }`,
     }),

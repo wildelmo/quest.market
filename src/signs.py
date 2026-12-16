@@ -1,101 +1,281 @@
+from mathutils.geometry import tessellate_polygon
+
 section("04 | Public Market Center • neon & clock")
-# Stroke layouts for the three rows of open channel letters
-paths = {
-    "P": ["00 09 59 88 96 84 64 04"],
-    "U": ["09 02 11 30 60 81 92 99"],
-    "B": ["00 09 69 88 87 75 05", "65 84 93 82 71 60 00"],
-    "L": ["09 00 90"],
-    "I": ["49 40"],
-    "C": ["98 79 39 18 06 03 11 30 70 91"],
-    "M": ["00 09 44 99 90"],
-    "A": ["00 49 90", "23 73"],
-    "R": ["00 09 69 88 96 84 64 04", "54 90"],
-    "K": ["00 09", "03 99", "45 90"],
-    "E": ["99 09 00 90", "05 75"],
-    "T": ["09 99", "49 40"],
-    "N": ["00 09 90 99"],
-    "F": ["00 09 99", "05 75"],
-    "S": ["98 79 29 08 07 16 85 94 92 71 60 20 01"],
+# Reconstructed from the straight-on clock photo and the oblique view by LaSalle.
+# All distances in each glyph are in hundredths of the cap height, +Z up.
+# Each pair is a corner. Six numbers give two control points and a cubic endpoint.
+# The three columns hold perimeter, cutouts and the glass tube runs.
+bowl = "0,0 0,100 17,100 73,100,73,24,17,24 16,24 16,0"
+counter = "16,40 51,40,51,84,16,84"
+loop = "8,6 8,92 17,92 62,92,62,32,17,32 8,32"
+glyphs = {
+    "P": (bowl, [counter], [loop]),
+    "U": (
+        "0,100 0,29 0,-12,60,-12,60,29 60,100 44,100 44,29 44,9,16,9,16,29 16,100",
+        [],
+        ["8,94 8,29 8,-1,52,-1,52,29 52,94"],
+    ),
+    "B": (
+        "0,0 0,100 18,100 42,100,52,76,41,58 70,48,62,0,27,0",
+        ["16,61 20,61 36,61,36,84,18,84 16,84", "16,16 27,16 49,16,49,46,27,46 16,46"],
+        ["8,53 8,92 18,92 45,92,45,53,20,53 8,53 8,8 27,8 60,8,60,53,27,53 20,53"],
+    ),
+    "L": ("0,100 0,0 50,0 50,16 16,16 16,100", [], ["8,94 8,8 44,8"]),
+    "I": ("0,0 0,100 16,100 16,0", [], ["8,94 8,6"]),
+    "C": (
+        "64,98 28,109,0,84,0,50 0,16,28,-9,64,2 64,19 38,8,16,25,16,50 16,75,38,92,64,81",
+        [],
+        ["58,91 29,98,8,76,8,50 8,24,29,2,58,9"],
+    ),
+    "M": (
+        "0,0 0,100 16,100 35,50 54,100 70,100 70,0 55,0 55,59 35,8 15,59 15,0",
+        [],
+        ["7.5,6 7.5,92 10,92 35,29 60,92 62.5,92 62.5,6"],
+    ),
+    "A": (
+        "0,0 26,100 43,100 69,0 53,0 49,16 20,16 16,0",
+        ["24,31 45,31 34.5,73"],
+        ["8,5 32,92 37,92 61,5", "13,23.5 56,23.5"],
+    ),
+    "R": (
+        "0,0 0,100 17,100 60,100,74,50,41,30 58,0 40,0 26,25 16,24 16,0",
+        [counter],
+        [loop, "30,34 48,6"],
+    ),
+    "K": (
+        "0,0 0,100 15,100 15,56 45,100 63,100 36,60 63,0 46,0 26,45 15,29 15,0",
+        [],
+        ["7.5,6 7.5,94", "8,32 51,94", "28,57 52,6"],
+    ),
+    "E": (
+        "0,0 0,100 49,100 49,84 16,84 16,58 48,58 48,42 16,42 16,16 49,16 49,0",
+        [],
+        ["43,92 8,92 8,8 43,8", "8,50 42,50"],
+    ),
+    "T": ("0,100 62,100 62,84 39,84 39,0 23,0 23,84 0,84", [], ["6,92 56,92", "31,92 31,6"]),
+    "N": (
+        "0,0 0,100 16,100 45,37 45,100 60,100 60,0 44,0 15,63 15,0",
+        [],
+        ["7.5,6 7.5,92 11,92 49,8 52.5,8 52.5,94"],
+    ),
+    "F": (
+        "0,0 0,100 49,100 49,84 16,84 16,58 46,58 46,42 16,42 16,0",
+        [],
+        ["43,92 8,92 8,6", "8,50 40,50"],
+    ),
+    "S": (
+        "54,94 30,110,1,97,1,73 1,44,44,45,44,27 44,12,23,11,1,23 1,6 32,-10,60,3,60,28 60,58,17,57,17,73 17,86,35,90,54,77",
+        [],
+        ["49,88 29,100,9,91,9,73 9,50,52,51,52,27 52,9,32,1,7,13"],
+    ),
 }
 
 
-def channel(text, center, z, h, step, y, t):
-    for i, c in enumerate(text):
-        if c == " ":
+def curve_points(path):
+    result = []
+    for command in path.split():
+        args = [float(v) for v in command.split(",")]
+        if len(args) == 2:
+            result.append(V(args))
             continue
-        x = center + (i - (len(text) - 1) * 0.5) * step
-        for stroke in paths[c]:
-            pts = [
-                (x + (int(p[0]) / 9 - 0.5) * step * 0.67, y, z + (int(p[1]) / 9 - 0.5) * h)
-                for p in stroke.split()
-            ]
-            for r, depth, k in [
-                (t * 1.23, 0, "iron"),
-                (t, -t * 0.51, "ruby"),
-                (0.22 * t, -1.48 * t, "neon"),
-            ]:
-                line([(a, b + depth, c) for a, b, c in pts], r, k, 12)
-                for a, b, c in pts:
-                    egg((a, b + depth, c), (r, r, r), k, 8, 5)
+        a, b, c, d = result[-1], V(args[:2]), V(args[2:4]), V(args[4:])
+        steps = 10 if XR_BUILD else 24
+        for j in range(1, steps + 1):
+            t = j / steps
+            s = 1 - t
+            result.append(s**3 * a + 3 * s * s * t * b + 3 * s * t * t * c + t**3 * d)
+    return result
+
+
+def channel_letter(letter, x, y, z, width, height, depth):
+    perimeter, holes, runs = glyphs[letter]
+    outline = curve_points(perimeter)
+    scale = width / max(p.x for p in outline), height / 100
+
+    def scaled(pts):
+        return [V((x + p.x * scale[0], z + p.y * scale[1])) for p in pts]
+
+    # A single perforated, flat red face with separate folded metal returns.
+    # Concave corners and the two holes in B survive the WebXR triangulation.
+    loops = [scaled(outline)] + [scaled(curve_points(path)) for path in holes]
+    points = [p for contour in loops for p in contour]
+    front = [wp((a, y, b)) for a, b in points]
+    back = [wp((a, y + depth, b)) for a, b in points]
+    faces = []
+    for i, j, k in tessellate_polygon(loops):
+        if (points[j] - points[i]).cross(points[k] - points[i]) < 0:
+            j, k = k, j
+        faces.append((i, j, k))
+    buf().add(front, faces, "Clock sign enamel")
+    buf().add(back, [(k, j, i) for i, j, k in faces], "Clock sign return")
+    for index, contour in enumerate(loops):
+        edges = list(pairwise(contour + contour[:1]))
+        if (sum(p.cross(q) for p, q in edges) < 0) != bool(index):
+            edges = [(q, p) for p, q in edges]
+        for (a, b), (c, d) in edges:
+            poly([(a, y, b), (a, y + depth, b), (c, y + depth, d), (c, y, d)], "Clock sign return")
+
+    # The thin hot line sits proud of the red face. Use one ribbon per run in
+    # stereo, and round glass with a metal fixing at either end in Cycles.
+    for run in runs:
+        pts = scaled(curve_points(run))
+        r = height * 0.0105
+        if not XR_BUILD:
+            line([(a, y - r, b) for a, b in pts], r, "Clock sign tube", 8)
+            for a, b in (pts[0], pts[-1]):
+                rod((a, y, b), (a, y - 1.8 * r, b), 1.23 * r, "ruby", 10)
+            continue
+        normals = [(b - a).normalized() for a, b in pairwise(pts)]
+        normals = [V((-t.y, t.x)) for t in normals]
+        stripe = []
+        for p, n, m in zip(pts, normals[:1] + normals, normals + normals[-1:]):
+            offset = 1.22 * r * (n + m) / max(0.24, 1 + n.dot(m))
+            stripe.extend(wp((a, y - 1.6 * r, b)) for a, b in [p + offset, p - offset])
+        buf().add(
+            stripe, [(j, j + 1, j + 3, j + 2) for j in range(0, len(stripe) - 2, 2)], "Clock sign tube"
+        )
+
+
+mat("Clock sign enamel", "cc081e", 0.33, 0.09, 0.45)
+mat("Clock sign return", "771121", 0.42, 0.27)
+mat("Clock sign tube", "ff4336", 0.2, 0, 3.1)
+mat("Clock sign steel", "344044", 0.55, 0.5)
+mat("Clock sign face", "f3f4ee", 0.43, 0, 0.31)
+mat("Clock sign ink", "980817", 0.41, 0.1, 0.13)
+
+
+# Limit glare reflected from the broad street skylight on the painted faces.
+for painted in ["Clock sign enamel", "Clock sign ink"]:
+    shader = materials[painted].node_tree.nodes["Principled BSDF"]
+    shader.inputs["Specular IOR Level"].default_value = 0.13
+
+
+def clock_dial():
+    # Radial profile of the black rim, pale outer dial and dished center.
+    # The normal rod primitive is capped at 14 segments on Quest.
+    profile = [
+        (0, 1.04),
+        (1.17, 1.04),
+        (1.17, 0.565),
+        (1.107, 0.543),
+        (0.698, 0.543),
+        (0.67, 0.568),
+        (0, 0.60),
+    ]
+    for j, ((r, y), (s, v)) in enumerate(pairwise(profile)):
+        pts = circle(72 if XR_BUILD else 144)
+        for (c, d), (a, b) in pairwise(pts + pts[:1]):
+            edge = [(a * r, y, b * r), (c * r, y, d * r), (c * s, v, d * s), (a * s, v, b * s)]
+            if not r:
+                edge = edge[1:]
+            if not s:
+                edge = edge[:-1]
+            poly(edge[::-1], "Clock sign steel" if j < 3 else "Clock sign face")
+    for i in range(60):
+        a = i * tau / 60
+        with frame(ry=a):
+            poly(
+                [
+                    (x, 0.532, z)
+                    for x, z in [(-0.012, 1.107), (0.012, 1.107), (0.012, 1.17), (-0.012, 1.17)]
+                ],
+                "Clock sign face",
+            )
+        if i % 5 == 0:
+            label(
+                str(i // 5 or 12),
+                (0.925 * sin(a), 0.521, 0.925 * cos(a)),
+                0.146 if 0 < i < 50 else 0.245,
+                0.209,
+                "Clock sign ink",
+                "bold",
+            )
+    # Set both hands to the same time, 1:47.
+    for a, r, y in [(tau * (1 + 47 / 60) / 12, 0.64, 0.479), (tau * 47 / 60, 0.93, 0.421)]:
+        with frame(ry=a):
+            beam((0, y, -0.31), (0, y, r - 0.04), 0.047, "Clock sign ink", 0.123)
+            rod((0, y, r - 0.048), (0, y, r + 0.044), 0.070, "Clock sign ink", 12, 0.01)
+            rod((0, y - 0.034, -0.25), (0, y - 0.034, r - 0.064), 0.014, "Clock sign enamel")
+    rod((0, 0.337, 0), (0, 0.609, 0), 0.122, "Clock sign ink", 32)
+    rod((0, 0.314, 0), (0, 0.34, 0), 0.056, "Clock sign enamel", 24)
 
 
 with frame((6.9, -0.30, 0), pi / 2 - 0.274):
-    for xx in [-8.25, -6.65, -5.05, -3.45, -1.85, -0.25]:
-        box((xx, 1, 4.968), (0.08, 0.09, 0.8), "iron")
-    with frame((0, 0, 0.54)):
-        # slanted braces with service catwalks
-        for x in [-8.25, -6.65, -5.05, -3.45, -1.85, -0.25]:
-            box((x, 1, 6.85), (0.08, 0.09, 4.5), "iron")
-            beam((x, 1, 9.08), (x, 3, 4.66), 0.073, "iron")
-            beam((x, 1, 7.01), (x, 2.75, 4.73), 0.048, "tin")
-            for z in (5.1, 6.62, 8.18):
-                beam((x, 1, z), (x, 1.52, z), 0.055, "iron")
-        for z in [4.99, 6.39, 7.72, 9.06]:
-            box((-4.25, 0.94, z), (8.2, 0.12, 0.09), "iron")
-        for i in range(5):
-            beam((-8.25 + i * 1.6, 1, 5), (-6.65 + i * 1.6, 1, 7.74), 0.037, "iron")
-            beam((-6.65 + i * 1.6, 1, 5), (-8.25 + i * 1.6, 1, 7.74), 0.037, "iron")
-        channel("PUBLIC", -4.36, 8.48, 1.13, 0.94, 0.81, 0.093)
-        channel("MARKET", -5.43, 7.02, 1.12, 0.935, 0.81, 0.093)
-        channel("CENTER", -4.32, 5.60, 1.12, 1.02, 0.81, 0.093)
-        for y, r, k in [(0.88, 1.06, "iron"), (0.745, 1.012, "cream"), (0.68, 0.963, "porcelain")]:
-            rod((-1.40, y, 6.99), (-1.40, y - 0.118, 6.99), r, k, 64)
-        ring((-1.40, 0.545, 6.99), 1.005, 0.032, "tin", 64, "y")
-        for i in range(60):
-            a = i * tau / 60
-            rod(
-                (-1.4 + 0.92 * sin(a), 0.535, 6.99 + 0.92 * cos(a)),
-                (-1.4 + 0.978 * sin(a), 0.535, 6.99 + 0.978 * cos(a)),
-                0.012,
-                "bordeaux",
+    steel = "Clock sign steel"
+    # Three principal uprights with rear stays and a single crossed pair of ties.
+    # The cross rails coincide with the shoulders and baselines of the letters.
+    for x in [-8.16, -3.66, -0.44]:
+        box((x, 1, 7.872), (0.076, 0.092, 6.376), steel)
+        beam((x, 1, 11.023), (x, 3.51, 4.729), 0.065, steel)
+        beam((x, 1, 7.817), (x, 2.61, 4.729), 0.042, steel)
+        for z in [6.02, 7.84, 10.10]:
+            beam((x, 0.99, z), (x, 1.52, z), 0.046, steel)
+    for z, t in [
+        (4.99, 0.072),
+        (5.96, 0.04),
+        (6.73, 0.019),
+        (7.84, 0.072),
+        (9.16, 0.026),
+        (10.10, 0.041),
+        (11.02, 0.074),
+    ]:
+        box((-4.27, 0.934, z), (8.51, 0.065, t), steel)
+    for left, right in [(-8.16, -0.44), (-0.44, -8.16)]:
+        beam((left, 1.037, 11.02), (right, 1.037, 5.88), 0.021, steel)
+    for x in [-7.23, -5.41, -2.41, -1.75]:
+        box((x, 0.974, 8.471), (0.017, 0.021, 5.1), steel)
+    # Ladder belongs to the right post. Anchor both rails to the actual frame.
+    for x in [-0.77, -0.445]:
+        box((x, 1.072, 7.874), (0.029, 0.043, 6.35), steel)
+    for i in range(24):
+        box((-0.607, 1.049, 4.96 + i * 0.257), (0.333, 0.041, 0.024), steel)
+    flush("Roof sign | steelwork")
+
+    # Fit the three unequal rows in one elevation. Left offsets, widths,
+    # cap heights and baselines share a single grid with the dial.
+    unit = 0.017
+    for word, baseline, caps, spans in [
+        ("PUBLIC", 126, 80, [(267, 47), (332, 48), (400, 49), (466, 40), (518, 13), (548, 53)]),
+        ("MARKET", 251, 91, [(170, 59), (242, 54), (309, 48), (379, 50), (447, 40), (497, 53)]),
+        ("CENTER", 364, 81, [(247, 54), (321, 40), (381, 49), (445, 53), (513, 39), (571, 46)]),
+    ]:
+        for char, (left, width) in zip(word, spans, strict=True):
+            channel_letter(
+                char,
+                (left - 675) * unit,
+                0.716,
+                5.916 + (364 - baseline) * unit,
+                width * unit,
+                caps * unit,
+                0.188,
             )
-            if i % 5 == 0:
-                label(
-                    str(i // 5 or 12),
-                    (-1.40 + 0.797 * sin(a), 0.513, 6.99 + 0.797 * cos(a)),
-                    0.127 if 0 < i < 50 else 0.23,
-                    0.196,
-                    "bordeaux",
-                    "bold",
-                )
-                egg(
-                    (-1.4 + 1.01 * sin(a), 0.505, 6.99 + 1.01 * cos(a)),
-                    (0.024, 0.022, 0.024),
-                    "bulb",
-                    8,
-                    4,
-                )
-        for a, r in [(1.13, 0.61), (-1.33, 0.85)]:
-            rod(
-                (-1.4 - 0.16 * sin(a), 0.442, 6.99 - 0.16 * cos(a)),
-                (-1.4 + r * sin(a), 0.442, 6.99 + r * cos(a)),
-                0.071,
-                "ruby",
-                12,
-                0.04,
-            )
-            rod((-1.4, 0.38, 6.99), (-1.4 + r * sin(a), 0.38, 6.99 + r * cos(a)), 0.021, "neon")
-        rod((-1.4, 0.3, 6.99), (-1.4, 0.5, 6.99), 0.125, "ruby", 24)
+        flush("Roof sign | " + word)
+    with frame(((623 - 675) * unit, 0, 5.916 + (364 - 203) * unit)):
+        clock_dial()
+    flush("Roof sign | dial and hands")
+
+
+def farmers_market():
+    widths = {
+        "F": 0.39,
+        "A": 0.52,
+        "R": 0.47,
+        "M": 0.58,
+        "E": 0.396,
+        "S": 0.441,
+        "K": 0.481,
+        "T": 0.491,
+        " ": 0.329,
+    }
+    text = "FARMERS MARKET"
+    gap = (7.94 - sum(widths[ch] for ch in text)) / (len(text) - 1)
+    x = 4.45 - 7.94 / 2
+    for ch in text:
+        if ch != " ":
+            channel_letter(ch, x, -0.826, 4.067, widths[ch], 0.703, 0.078)
+        x += widths[ch] + gap
+
+
 with frame((5.63, 0, 0), pi / 2):
     for x in [0, 4.45, 8.9]:
         box((x, -0.23, 2.13), (0.31, 0.5, 4.26), "sage", 0.014)
@@ -114,7 +294,7 @@ with frame((5.63, 0, 0), pi / 2):
             box((x - 0.134 + 0.038 * i, -0.74, 4.4), (0.022, 0.052, 1.57), "sage")
         box((x, -0.77, 4.95), (0.35, 0.063, 0.49), "paint", 0.025)
         label("*", (x, -0.82, 4.98), 0.21, 0.21, "cream", "roman")
-    channel("FARMERS MARKET", 4.45, 4.42, 0.701, 0.584, -0.799, 0.035)
+    farmers_market()
     for z in [3.83, 5.035]:
         rod((0.095, -0.77, z), (8.78, -0.77, z), 0.013, "neon")
     for x in [0.53, 1.62, 2.71, 3.8, 4.89, 5.98, 7.07, 8.16]:

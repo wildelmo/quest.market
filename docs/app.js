@@ -1,6 +1,6 @@
 import * as T from "./vendor/three.module.min.js";
-import { loadMarket } from "./world.js?v=5";
-import { places, spawn, ground, move, arc } from "./navigation.js?v=5";
+import { loadMarket } from "./world.js?v=6";
+import { places, spawn, ground, move, arc } from "./navigation.js?v=6";
 const query = new URLSearchParams(location.search);
 const withPeople = query.get("crowd") === "1";
 const $ = (id) => document.getElementById(id),
@@ -64,7 +64,7 @@ let aiming = null,
 function choose(id) {
   selected = (id + places.length) % places.length;
   const p = places[selected];
-  $("cover").src = "./assets/cover" + p.cover + ".webp?v=5";
+  $("cover").src = "./assets/cover" + p.cover + ".webp?v=6";
   buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === selected));
   if (market) {
     state = spawn(market.grid, selected);
@@ -80,7 +80,7 @@ places.forEach((p, id) => {
   const el = document.createElement("button");
   el.className = "stop";
   el.innerHTML =
-    '<img alt="" src="./assets/cover' + p.cover + '.webp?v=5">' + p.title;
+    '<img alt="" src="./assets/cover' + p.cover + '.webp?v=6">' + p.title;
   el.onclick = () => choose(id);
   buttons.push(el);
   $("stops").appendChild(el);
