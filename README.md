@@ -1,6 +1,6 @@
 # Pike Place Market in WebXR
 
-[Open the walk in Meta Quest Browser or on a screen](https://wildelmo.github.io/quest.market/)
+[Open the walk in Meta Quest Browser or on a screen](https://wildelmo.github.io/quest.market/) · [Download the packed Blender scene (81 MiB)](https://raw.githubusercontent.com/wildelmo/quest.market/main/Pike%20Place.blend)
 
 ![Main Arcade, Seattle. Blender Cycles render.](docs/assets/cover02.webp)
 
