@@ -1,55 +1,150 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pike Place Market · Seattle Walks</title>
-<meta name="theme-color" content="#141919">
-<meta name="description" content="A three-dimensional walk through Seattle’s Pike Place Market. Explore the arcade, fish stalls and Post Alley in your browser or in VR.">
-<link rel="icon" href="./clock.svg"><link rel="preload" as="image" href="./assets/cover02.webp">
-<link rel="stylesheet" href="./style.css">
-</head>
-<body>
-<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
-<symbol id="goggles" viewBox="0 0 24 24"><path d="M5 5.5h14c1.7 0 2.5 1.1 2.8 3l.7 7.4c.2 2-1.1 2.9-2.8 2.9H16c-2 0-2-3-4-3s-2 3-4 3H4.3c-1.9 0-3-1.2-2.8-3L2.2 8.5c.2-1.9 1.1-3 2.8-3Z"/><circle cx="7" cy="12" r="1.85"/><circle cx="17" cy="12" r="1.85"/></symbol>
-<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22c4-5 8-8.6 8-13A8 8 0 0 0 4 9c0 4.4 4 8 8 13Z"/><circle cx="12" cy="9" r="2.6"/></symbol>
-<symbol id="controller" viewBox="0 0 24 24"><path d="M7 5h10q3 0 4 4l1.4 7.2c.6 3.2-2 4.4-4.3 2l-2.2-2.4H8.1l-2.2 2.4c-2.3 2.4-4.9 1.2-4.3-2L3 9q1-4 4-4Z"/><path d="M6 10.5h4m-2-2v4m7-1h.2m2.4-2h.2"/></symbol>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
-<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
-<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
-</defs></svg>
-<canvas id="view" tabindex="0" aria-label="Interactive market walk"></canvas>
-<main id="launch">
- <img id="cover" src="./assets/cover02.webp" alt="">
- <header>
-  <div class="wordmark"><img src="./clock.svg" alt="">Seattle Walks</div>
-  <div class="actions"><button class="glass" id="controls"><svg><use href="#controller"/></svg>Controls</button><button id="wide" class="glass circle" title="Toggle fullscreen" aria-label="Toggle fullscreen"><svg><use href="#expand"/></svg></button></div>
- </header>
- <div class="hero">
-  <div class="place"><svg><use href="#pin"/></svg>Seattle, Washington</div>
-  <h1>Pike Place<br>Market</h1>
-  <div class="actions" id="startbuttons">
-   <button id="walk"><span>Start walking</span><svg><use href="#arrow"/></svg></button>
-   <button id="vr" class="glass"><svg><use href="#goggles"/></svg>Enter VR</button>
-  </div>
-  <div id="status" role="status"></div>
- </div>
- <section aria-label="Starting point"><h2>Starting point</h2><div id="stops"></div></section>
-</main>
-<div id="hud" hidden>
- <button class="glass" id="back">← &nbsp; Places</button>
- <div id="guide">Drag to look &nbsp; · &nbsp; WASD to walk &nbsp; · &nbsp; Esc for menu</div>
- <button class="glass circle" id="hints" aria-label="Show controls"><svg><use href="#controller"/></svg></button>
- <div id="stick"><i></i></div>
-</div>
-<dialog id="help">
- <form method="dialog"><button aria-label="Close controls" class="circle glass"><svg><use href="#close"/></svg></button></form>
- <h2 id="helptitle">Controls</h2><p id="capability"></p>
- <h3>Quest controllers</h3>
- <dl><dt>Left stick</dt><dd>Walk where you look</dd><dt>Right stick</dt><dd>Turn 30°</dd><dt>Trigger</dt><dd>Hold to aim, release to teleport</dd><dt>A / X</dt><dd>Next / previous place</dd><dt>B</dt><dd>Leave VR</dd></dl>
- <h3>Screen</h3>
- <dl><dt>WASD / arrows</dt><dd>Walk</dd><dt>Drag</dt><dd>Look around</dd><dt>Touch</dt><dd>Use the circle to walk</dd><dt>Esc</dt><dd>Choose a starting point</dd></dl>
- <small>A Blender reconstruction of part of the market. <a href="./credits.html" target="_blank" rel="noopener">Credits</a></small>
-</dialog>
-<noscript>Please enable JavaScript to load this 3D walk.</noscript>
-<script type="module" src="./app.js"></script>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Pike Place Market · Seattle Walks</title>
+    <meta name="theme-color" content="#141919" />
+    <meta
+      name="description"
+      content="A three-dimensional walk through Seattle’s Pike Place Market. Explore the arcade, fish stalls and Post Alley in your browser or in VR."
+    />
+    <link rel="icon" href="./clock.svg" />
+    <link rel="preload" as="image" href="./assets/cover02.webp" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <svg
+      aria-hidden="true"
+      style="position: absolute; width: 0; height: 0"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <symbol id="goggles" viewBox="0 0 24 24">
+          <path
+            d="M5 5.5h14c1.7 0 2.5 1.1 2.8 3l.7 7.4c.2 2-1.1 2.9-2.8 2.9H16c-2 0-2-3-4-3s-2 3-4 3H4.3c-1.9 0-3-1.2-2.8-3L2.2 8.5c.2-1.9 1.1-3 2.8-3Z"
+          />
+          <circle cx="7" cy="12" r="1.85" />
+          <circle cx="17" cy="12" r="1.85" />
+        </symbol>
+        <symbol id="pin" viewBox="0 0 24 24">
+          <path d="M12 22c4-5 8-8.6 8-13A8 8 0 0 0 4 9c0 4.4 4 8 8 13Z" />
+          <circle cx="12" cy="9" r="2.6" />
+        </symbol>
+        <symbol id="controller" viewBox="0 0 24 24">
+          <path
+            d="M7 5h10q3 0 4 4l1.4 7.2c.6 3.2-2 4.4-4.3 2l-2.2-2.4H8.1l-2.2 2.4c-2.3 2.4-4.9 1.2-4.3-2L3 9q1-4 4-4Z"
+          />
+          <path d="M6 10.5h4m-2-2v4m7-1h.2m2.4-2h.2" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path d="M3 12h18m-7-7 7 7-7 7" />
+        </symbol>
+        <symbol id="expand" viewBox="0 0 24 24">
+          <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5" />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24">
+          <path d="M5 5l14 14M19 5 5 19" />
+        </symbol>
+      </defs>
+    </svg>
+    <canvas
+      id="view"
+      tabindex="0"
+      aria-label="Interactive market walk"
+    ></canvas>
+    <main id="launch">
+      <img id="cover" src="./assets/cover02.webp" alt="" />
+      <header>
+        <div class="wordmark">
+          <img src="./clock.svg" alt="" />Seattle Walks
+        </div>
+        <div class="actions">
+          <button class="glass" id="controls">
+            <svg><use href="#controller" /></svg>Controls</button
+          ><button
+            id="wide"
+            class="glass circle"
+            title="Toggle fullscreen"
+            aria-label="Toggle fullscreen"
+          >
+            <svg><use href="#expand" /></svg>
+          </button>
+        </div>
+      </header>
+      <div class="hero">
+        <div class="place">
+          <svg><use href="#pin" /></svg>Seattle, Washington
+        </div>
+        <h1>Pike Place<br />Market</h1>
+        <div class="actions" id="startbuttons">
+          <button id="walk">
+            <span>Start walking</span><svg><use href="#arrow" /></svg>
+          </button>
+          <button id="vr" class="glass">
+            <svg><use href="#goggles" /></svg>Enter VR
+          </button>
+        </div>
+        <div id="status" role="status"></div>
+      </div>
+      <section aria-label="Starting point">
+        <h2>Starting point</h2>
+        <div id="stops"></div>
+      </section>
+    </main>
+    <div id="hud" hidden>
+      <button class="glass" id="back">← &nbsp; Places</button>
+      <div id="guide">
+        Drag to look &nbsp; · &nbsp; WASD to walk &nbsp; · &nbsp; Esc for menu
+      </div>
+      <button class="glass circle" id="hints" aria-label="Show controls">
+        <svg><use href="#controller" /></svg>
+      </button>
+      <div id="stick"><i></i></div>
+    </div>
+    <dialog id="help">
+      <form method="dialog">
+        <button aria-label="Close controls" class="circle glass">
+          <svg><use href="#close" /></svg>
+        </button>
+      </form>
+      <h2 id="helptitle">Controls</h2>
+      <p id="capability"></p>
+      <h3>Quest controllers</h3>
+      <dl>
+        <dt>Left stick</dt>
+        <dd>Walk where you look</dd>
+        <dt>Right stick</dt>
+        <dd>Turn 30°</dd>
+        <dt>Trigger</dt>
+        <dd>Hold to aim, release to teleport</dd>
+        <dt>A / X</dt>
+        <dd>Next / previous place</dd>
+        <dt>B</dt>
+        <dd>Leave VR</dd>
+      </dl>
+      <h3>Screen</h3>
+      <dl>
+        <dt>WASD / arrows</dt>
+        <dd>Walk</dd>
+        <dt>Drag</dt>
+        <dd>Look around</dd>
+        <dt>Touch</dt>
+        <dd>Use the circle to walk</dd>
+        <dt>Esc</dt>
+        <dd>Choose a starting point</dd>
+      </dl>
+      <small
+        >A Blender reconstruction of part of the market.
+        <a href="./credits.html" target="_blank" rel="noopener"
+          >Credits</a
+        ></small
+      >
+    </dialog>
+    <noscript>Please enable JavaScript to load this 3D walk.</noscript>
+    <script type="module" src="./app.js?v=2"></script>
+  </body>
+</html>
